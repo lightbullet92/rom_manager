@@ -47,3 +47,8 @@
 .btn-hidden {
     display: none;
 }
+
+.sys-tar-row button {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
