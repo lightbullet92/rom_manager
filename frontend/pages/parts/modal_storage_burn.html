@@ -1,0 +1,34 @@
+<div id="storage-burn-modal" class="modal-backdrop">
+    <div class="card modal-box">
+        <h3>{{ t.modal_storage_burn_title }}: <span id="storage-burn-filename" class="modal-highlight"></span></h3>
+        <input type="hidden" id="storage-burn-path">
+
+        <div class="form-group">
+            <label>{{ t.modal_storage_burn_drive }}</label>
+            <select id="storage-burn-drive-select" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.modal_burn_speed }}</label>
+            <select id="storage-burn-speed-select" class="form-control">
+                <option value="">{{ t.modal_burn_speed_auto }}</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+                <option value="8">8x</option>
+                <option value="16">16x</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="storage-burn-eject-check" checked>
+                {{ t.modal_burn_eject }}
+            </label>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeStorageBurnModal()">{{ t.btn_cancel }}</button>
+            <button onclick="submitStorageBurn()">{{ t.modal_burn_submit }}</button>
+        </div>
+    </div>
+</div>

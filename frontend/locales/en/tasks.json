@@ -1,0 +1,13 @@
+{
+  "btn_clear_history": "Clear History",
+  "tasks_empty_title": "Queue is Empty",
+  "tasks_empty_desc": "There are no active or completed tasks yet.",
+  "tasks_created": "Created",
+  "tasks_cancel": "Cancel",
+  "confirm_cancel_task": "Abort running task?",
+  "task_status_pending": "Pending",
+  "task_status_running": "Running",
+  "task_status_completed": "Completed",
+  "task_status_failed": "Failed",
+  "task_status_cancelled": "Cancelled"
+}

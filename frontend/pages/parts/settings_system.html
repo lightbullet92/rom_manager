@@ -1,0 +1,129 @@
+<div class="card settings-system-card">
+    <div class="section-header">
+        <h3>{{ t.sys_section_title }}</h3>
+        <button class="btn-secondary" onclick="loadSystemStatus()">{{ t.btn_refresh }}</button>
+    </div>
+
+    <div class="sys-metrics-grid" id="sys-metrics-grid">
+        <div class="sys-metric-box">
+            <span class="sys-metric-label">{{ t.sys_uptime_label }}</span>
+            <strong class="sys-metric-val" id="sys-uptime">—</strong>
+            <small class="sys-metric-sub" id="sys-hostname">—</small>
+        </div>
+        <div class="sys-metric-box">
+            <span class="sys-metric-label">{{ t.sys_cpu_label }}</span>
+            <strong class="sys-metric-val" id="sys-cpu">—</strong>
+            <small class="sys-metric-sub" id="sys-cores">—</small>
+        </div>
+        <div class="sys-metric-box">
+            <span class="sys-metric-label">{{ t.sys_ram_label }}</span>
+            <strong class="sys-metric-val" id="sys-ram">—</strong>
+            <div class="sys-bar-track"><div class="sys-bar-fill" id="sys-ram-bar"></div></div>
+        </div>
+        <div class="sys-metric-box">
+            <span class="sys-metric-label">{{ t.sys_disk_label }}</span>
+            <strong class="sys-metric-val" id="sys-disk">—</strong>
+            <div class="sys-bar-track"><div class="sys-bar-fill" id="sys-disk-bar"></div></div>
+            <small class="sys-metric-sub" id="sys-disk-sub">—</small>
+        </div>
+    </div>
+
+    <div class="sys-sub-grid">
+        <div class="sys-panel">
+            <div class="sys-panel-head">
+                <h4>{{ t.sys_net_title }}</h4>
+                <span class="sys-net-badge" id="sys-net-runtime">—</span>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="net-br0-mode">{{ t.sys_net_mode }}</label>
+                    <select id="net-br0-mode" class="form-control" onchange="toggleStaticNetFields()">
+                        <option value="dhcp">DHCP</option>
+                        <option value="static">Static IP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="net-br0-ports">{{ t.sys_net_ports }}</label>
+                    <input type="text" id="net-br0-ports" class="form-control" value="enp3s0">
+                </div>
+            </div>
+
+            <div id="net-static-fields" class="net-static-fields">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="net-br0-ip">{{ t.sys_net_ip }}</label>
+                        <input type="text" id="net-br0-ip" class="form-control" placeholder="192.168.1.50">
+                    </div>
+                    <div class="form-group">
+                        <label for="net-br0-mask">{{ t.sys_net_mask }}</label>
+                        <input type="text" id="net-br0-mask" class="form-control" placeholder="255.255.255.0">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="net-br0-gw">{{ t.sys_net_gw }}</label>
+                        <input type="text" id="net-br0-gw" class="form-control" placeholder="192.168.1.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="net-br0-dns">{{ t.sys_net_dns }}</label>
+                        <input type="text" id="net-br0-dns" class="form-control" placeholder="192.168.1.1 8.8.8.8">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="saveNetworkBr0()">{{ t.sys_net_save_btn }}</button>
+        </div>
+
+        <div class="sys-panel">
+            <h4>{{ t.sys_maint_title }}</h4>
+            <p class="sys-maint-desc">{{ t.sys_maint_desc }}</p>
+
+            <div class="sys-maint-actions">
+                <button class="btn-secondary" onclick="cleanupTmpDir()">{{ t.sys_btn_cleanup_tmp }}</button>
+                <a href="/api/admin/system/diagnostics-bundle" class="btn-link-secondary">{{ t.sys_btn_diag_zip }}</a>
+            </div>
+
+            <hr class="sys-divider">
+
+            <h4>{{ t.sys_power_title }}</h4>
+            <div class="sys-power-actions">
+                <button class="btn-secondary" onclick="triggerSystemPower('restart_service')">{{ t.sys_btn_restart_svc }}</button>
+                <button class="btn-danger" onclick="triggerSystemPower('reboot')">{{ t.sys_btn_reboot }}</button>
+                <button class="btn-danger" onclick="triggerSystemPower('poweroff')">{{ t.sys_btn_poweroff }}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sys-panel sys-update-panel">
+        <div class="sys-panel-head">
+            <h4>{{ t.sys_upd_title }}</h4>
+            <span class="sys-net-badge" id="sys-upd-version">v1.0.0</span>
+        </div>
+
+        <div class="sys-update-grid">
+            <div>
+                <p class="sys-maint-desc" id="sys-upd-git-info">{{ t.sys_upd_git_hint }}</p>
+                <div id="sys-upd-changelog" class="sys-upd-changelog"></div>
+                <div class="sys-maint-actions">
+                    <button type="button" class="btn-secondary" id="btn-check-updates" onclick="checkAppUpdates(true)">
+                        {{ t.sys_upd_btn_check }}
+                    </button>
+                    <button type="button" id="btn-apply-git-update" class="btn-hidden" onclick="applyGitAppUpdate()">
+                        {{ t.sys_upd_btn_git }}
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <p class="sys-maint-desc">{{ t.sys_upd_tar_hint }}</p>
+                <div class="sys-tar-row">
+                    <input type="file" id="upd-tar-input" class="form-control" accept=".tar.gz,.tgz">
+                    <button type="button" id="btn-upload-tar-update" onclick="uploadTarAppUpdate()">
+                        {{ t.sys_upd_btn_tar }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

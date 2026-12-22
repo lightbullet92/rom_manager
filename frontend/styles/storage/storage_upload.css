@@ -1,0 +1,53 @@
+.storage-hidden-input {
+    display: none;
+}
+
+.storage-upload-wrap {
+    display: none;
+    margin-bottom: 1rem;
+}
+
+.storage-upload-track {
+    background-color: var(--bg-color);
+    border-radius: 4px;
+    height: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-bottom: 0.35rem;
+}
+
+.storage-upload-fill {
+    background-color: var(--accent);
+    height: 100%;
+    width: 0%;
+    transition: width 0.2s;
+}
+
+.storage-upload-text {
+    color: var(--text-muted);
+}
+
+.storage-dropzone {
+    position: relative;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.storage-dropzone.drag-over {
+    border-color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.08);
+}
+
+.storage-drop-hint {
+    text-align: center;
+    padding: 0.6rem;
+    margin-bottom: 1rem;
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.storage-dropzone.drag-over .storage-drop-hint {
+    border-color: var(--accent);
+    color: var(--accent);
+}

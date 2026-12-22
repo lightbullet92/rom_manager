@@ -1,0 +1,37 @@
+# Виртуальные окружения и кэш Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Настройки IDE и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Рабочие конфигурации с секретами, паролями шар и локальными параметрами
+backend/settings/*.json
+!backend/settings/.gitkeep
+
+# База данных SQLite, загруженные ISO, точки монтирования и временные файлы
+data/db/*
+!data/db/.gitkeep
+data/files/*
+!data/files/.gitkeep
+data/mounts/*
+!data/mounts/.gitkeep
+data/tmp_iso_build/*
+!data/tmp_iso_build/.gitkeep
+data/mounted_shares.json
+
+# Автогенерируемые JS/CSS бандлы фронтенда (пересобираются через build_assets.py / fix_perms.sh)
+frontend/scripts/dist/
+frontend/styles/dist/
+
+# Логи и временные архивы
+*.log
+*.bak
+*.zip

@@ -1,0 +1,17 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/tasks.css">
+
+<div class="section-header section-header-lg">
+    <h2>{{ t.nav_tasks }}</h2>
+    <div class="btn-group">
+        <button class="btn-secondary" onclick="clearHistory()">{{ t.btn_clear_history }}</button>
+        <button onclick="loadTasks()">{{ t.btn_refresh }}</button>
+    </div>
+</div>
+
+<div class="grid grid-single" id="tasks-container"></div>
+
+<script src="/scripts/dist/tasks.js"></script>
+{% endblock %}

@@ -1,0 +1,57 @@
+<div id="mount-modal" class="modal-backdrop">
+    <div class="card modal-box modal-box-wide">
+        <h3>{{ t.modal_mount_title }}</h3>
+
+        <div class="form-group">
+            <label>{{ t.modal_mount_name }}</label>
+            <input type="text" id="mount-name-input" class="form-control" placeholder="nas_isos">
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.modal_mount_proto }}</label>
+            <select id="mount-proto-select" class="form-control" onchange="toggleSmbFields()">
+                <option value="smb">SMB / CIFS (Windows / Samba)</option>
+                <option value="nfs">NFS (Linux / NAS)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.modal_mount_source }}</label>
+            <input type="text" id="mount-source-input" class="form-control" placeholder="//192.168.1.10/isos">
+        </div>
+
+        <div id="smb-auth-fields">
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label>{{ t.modal_mount_user }}</label>
+                    <input type="text" id="mount-user-input" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>{{ t.modal_mount_pass }}</label>
+                    <input type="password" id="mount-pass-input" class="form-control">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>{{ t.modal_mount_domain }}</label>
+                <input type="text" id="mount-domain-input" class="form-control" placeholder="WORKGROUP">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.modal_mount_opts }}</label>
+            <input type="text" id="mount-opts-input" class="form-control" placeholder="vers=3.0">
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="mount-auto-check" checked>
+                {{ t.modal_mount_auto }}
+            </label>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeMountModal()">{{ t.btn_cancel }}</button>
+            <button onclick="submitMount()">{{ t.modal_mount_submit }}</button>
+        </div>
+    </div>
+</div>

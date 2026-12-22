@@ -1,0 +1,12 @@
+{
+  "checks/reporter.py": "Счётчики ошибок/предупреждений и вывод логов",
+  "checks/check_env.py": "Проверка библиотек Python, FastAPI и консольных утилит",
+  "checks/check_docs.py": "Проверка документации Markdown и JSON-словарей архитектуры",
+  "checks/check_assets.py": "Проверка шаблонов, скриптов, стилей и логотипа фронтенда",
+  "checks/check_system.py": "Проверка прав пользователя rom_man, групп и системных директорий",
+  "checks/check_runtime.py": "Проверка JSON-конфигов, SQLite, приводов, шар и HTTP",
+  "installer/config_setup.py": "Создание/чтение settings.json, auth.json, proxy.json, database.json",
+  "installer/template_render.py": "Подстановка переменных в шаблоны Nginx и systemd",
+  "installer/arch_descriptions.py": "Загрузчик и объединитель словарей описаний для gen_arch.py",
+  "installer/arch_dicts": "Модульные JSON-словари описаний по языкам (ru/, en/)"
+}

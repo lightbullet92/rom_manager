@@ -1,0 +1,14 @@
+<div id="delete-confirm-modal" class="modal-backdrop">
+    <div class="card modal-box">
+        <h3>{{ t.modal_delete_title }}</h3>
+        <p class="modal-delete-warning">{{ t.modal_delete_warning }}</p>
+        <div class="modal-delete-target-box">
+            <strong id="delete-target-name"></strong>
+            <small id="delete-target-path" class="modal-delete-path"></small>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="closeDeleteConfirmModal()">{{ t.btn_cancel }}</button>
+            <button type="button" id="btn-confirm-delete-submit" class="btn-danger" onclick="submitStorageDelete()">{{ t.btn_delete }}</button>
+        </div>
+    </div>
+</div>

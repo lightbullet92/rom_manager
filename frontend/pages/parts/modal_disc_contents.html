@@ -1,0 +1,14 @@
+<div id="disc-contents-modal" class="modal-backdrop">
+    <div class="card modal-box modal-box-xl">
+        <div class="modal-header-row">
+            <h3>{{ t.modal_contents_title }} <span id="contents-device-label" class="modal-highlight"></span></h3>
+            <span id="contents-summary-badge" class="contents-summary-badge"></span>
+        </div>
+
+        <div id="disc-contents-body" class="disc-contents-scroll"></div>
+
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeDiscContentsModal()">{{ t.btn_close | default('Закрыть') }}</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,134 @@
+.storage-current-path {
+    color: var(--accent);
+    word-break: break-all;
+}
+
+.btn-pack-selected {
+    display: none;
+}
+
+.storage-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    table-layout: fixed;
+}
+
+.storage-table thead tr,
+.storage-table tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.storage-table th {
+    padding: 0.6rem 0.4rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.storage-table th.col-check {
+    width: 32px;
+    text-align: center;
+}
+
+.storage-table th.col-name {
+    width: auto;
+}
+
+.storage-table th.col-size {
+    width: 85px;
+}
+
+.storage-table th.col-modified {
+    width: 145px;
+}
+
+.storage-table th.col-actions-right {
+    width: 505px;
+    text-align: right;
+}
+
+.storage-table td {
+    padding: 0.55rem 0.4rem;
+    vertical-align: middle;
+}
+
+.storage-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.storage-check-cell {
+    text-align: center;
+}
+
+.storage-row-check {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+    accent-color: var(--accent);
+}
+
+.storage-name-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.storage-dir-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.storage-dir-link:hover {
+    text-decoration: underline;
+}
+
+.storage-meta-cell {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.storage-actions-cell {
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+}
+
+.storage-download-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    background-color: rgba(59, 130, 246, 0.14);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.storage-download-link:hover {
+    background-color: rgba(59, 130, 246, 0.25);
+    text-decoration: none;
+}
+
+.btn-storage-sm {
+    padding: 0.25rem 0.65rem;
+    font-size: 0.78rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.storage-empty-msg {
+    color: var(--text-muted);
+    padding: 1rem 0;
+}
+
+.storage-error-msg {
+    color: #ef4444;
+}

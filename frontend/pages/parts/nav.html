@@ -1,0 +1,11 @@
+{% if user %}
+<nav>
+    <a href="/" class="{{ 'active' if active_page == 'drives' else '' }}">{{ t.nav_drives }}</a>
+    <a href="/images" class="{{ 'active' if active_page == 'images' else '' }}">{{ t.nav_images }}</a>
+    <a href="/storage" class="{{ 'active' if active_page == 'storage' else '' }}">{{ t.nav_storage }}</a>
+    <a href="/tasks" class="{{ 'active' if active_page == 'tasks' else '' }}">{{ t.nav_tasks }}</a>
+    {% if user.role == 'admin' %}
+    <a href="/settings" class="{{ 'active' if active_page == 'settings' else '' }}">{{ t.nav_settings }}</a>
+    {% endif %}
+</nav>
+{% endif %}

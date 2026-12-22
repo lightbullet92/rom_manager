@@ -1,0 +1,12 @@
+{
+  "secret_key": "CHANGE_ME_TO_RANDOM_LONG_SECRET_STRING",
+  "session_ttl_seconds": 86400,
+  "allow_local_registration": true,
+  "domain": {
+    "enabled": true,
+    "ldap_url": "ldap://dc01.corp.local:389",
+    "domain_name": "corp.local",
+    "base_dn": "DC=corp,DC=local",
+    "use_ssl": false
+  }
+}

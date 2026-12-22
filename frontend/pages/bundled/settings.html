@@ -1,0 +1,144 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/modals.css">
+<link rel="stylesheet" href="/styles/dist/settings.css">
+
+<div class="section-header section-header-lg">
+    <h2>{{ t.settings_title }}</h2>
+</div>
+
+<div class="grid settings-grid">
+    <div class="card">
+        <h3 class="settings-card-title">{{ t.settings_auth_title }}</h3>
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="cfg-allow-reg">
+                <span>{{ t.settings_allow_reg }}</span>
+            </label>
+        </div>
+        <div class="form-group">
+            <label for="cfg-session-ttl">{{ t.settings_session_ttl }}</label>
+            <input type="number" id="cfg-session-ttl" class="form-control" min="1" max="720" value="24">
+        </div>
+
+        <hr class="settings-divider">
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="cfg-domain-enabled" onchange="toggleDomainFields()">
+                <span>{{ t.settings_domain_enable }}</span>
+            </label>
+        </div>
+
+        <div id="domain-fields-wrap" class="domain-fields-wrap">
+            <div class="form-group">
+                <label for="cfg-ldap-url">{{ t.settings_ldap_url }}</label>
+                <input type="text" id="cfg-ldap-url" class="form-control" placeholder="ldap://dc01.corp.local">
+            </div>
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label for="cfg-domain-name">{{ t.settings_domain_name }}</label>
+                    <input type="text" id="cfg-domain-name" class="form-control" placeholder="corp.local">
+                </div>
+                <div class="form-group">
+                    <label for="cfg-admin-group">{{ t.settings_admin_group }}</label>
+                    <input type="text" id="cfg-admin-group" class="form-control" placeholder="Domain Admins">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="cfg-base-dn">{{ t.settings_base_dn }}</label>
+                <input type="text" id="cfg-base-dn" class="form-control" placeholder="DC=corp,DC=local">
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="cfg-use-ssl">
+                    <span>{{ t.settings_use_ssl }}</span>
+                </label>
+            </div>
+            <button type="button" class="btn-secondary settings-test-btn" onclick="testLdapConnection()">{{ t.settings_test_ldap }}</button>
+        </div>
+
+        <div class="settings-save-wrap">
+            <button onclick="saveAuthSettings()">{{ t.settings_save_btn }}</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="section-header">
+            <h3>{{ t.settings_users_title }}</h3>
+            <button onclick="openCreateUserModal()">{{ t.settings_add_user_btn }}</button>
+        </div>
+        <div class="table-responsive">
+            <table class="settings-table">
+                <thead>
+                    <tr>
+                        <th>{{ t.col_username }}</th>
+                        <th>{{ t.col_role }}</th>
+                        <th>{{ t.col_status }}</th>
+                        <th class="col-actions-right">{{ t.col_actions }}</th>
+                    </tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="card settings-audit-card">
+    <div class="section-header">
+        <h3>{{ t.settings_audit_title }}</h3>
+        <div>
+            <button class="btn-secondary" onclick="loadAuditLogs()">{{ t.btn_refresh }}</button>
+            <button class="btn-danger" onclick="clearAuditLogs()">{{ t.settings_clear_audit_btn }}</button>
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="settings-table">
+            <thead>
+                <tr>
+                    <th>{{ t.col_time }}</th>
+                    <th>{{ t.col_username }}</th>
+                    <th>{{ t.col_action }}</th>
+                    <th>{{ t.col_target }}</th>
+                    <th>{{ t.col_details }}</th>
+                    <th>IP</th>
+                </tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+{% include "parts/settings_system.html" %}
+
+<div id="create-user-modal" class="modal-backdrop">
+    <div class="modal-box modal-box-sm">
+        <div class="modal-header">
+            <h3>{{ t.settings_add_user_btn }}</h3>
+            <button class="modal-close" onclick="closeCreateUserModal()">&times;</button>
+        </div>
+        <div class="form-group">
+            <label for="new-user-login">{{ t.col_username }}</label>
+            <input type="text" id="new-user-login" class="form-control" placeholder="operator">
+        </div>
+        <div class="form-group">
+            <label for="new-user-pass">Password</label>
+            <input type="password" id="new-user-pass" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="new-user-role">{{ t.col_role }}</label>
+            <select id="new-user-role" class="form-control">
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+            </select>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeCreateUserModal()">{{ t.btn_cancel }}</button>
+            <button onclick="submitCreateUser()">{{ t.btn_save }}</button>
+        </div>
+    </div>
+</div>
+
+<script src="/scripts/dist/settings.js"></script>
+{% endblock %}

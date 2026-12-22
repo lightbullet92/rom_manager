@@ -1,0 +1,49 @@
+.sys-update-panel {
+    margin-top: 1.5rem;
+}
+
+.sys-update-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 1.5rem;
+}
+
+.sys-upd-changelog {
+    display: none;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    margin-bottom: 0.9rem;
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.sys-tar-row {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.sys-tar-row input[type="file"].form-control {
+    padding: 0.38rem 0.55rem;
+    font-size: 0.85rem;
+}
+
+.sys-tar-row input[type="file"]::file-selector-button {
+    background-color: #374151;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.3rem 0.65rem;
+    margin-right: 0.6rem;
+    cursor: pointer;
+    font-size: 0.82rem;
+}
+
+.btn-hidden {
+    display: none;
+}

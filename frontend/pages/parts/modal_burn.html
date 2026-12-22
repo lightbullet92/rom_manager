@@ -1,0 +1,34 @@
+<div id="burn-modal" class="modal-backdrop">
+    <div class="card modal-box">
+        <h3>{{ t.modal_burn_title }} <span id="burn-device-label" class="modal-highlight"></span></h3>
+        <input type="hidden" id="burn-device-input">
+
+        <div class="form-group">
+            <label>{{ t.modal_burn_select_iso }}</label>
+            <select id="burn-file-select" class="form-control"></select>
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.modal_burn_speed }}</label>
+            <select id="burn-speed-select" class="form-control">
+                <option value="">{{ t.modal_burn_speed_auto }}</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+                <option value="8">8x</option>
+                <option value="16">16x</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="burn-eject-check" checked>
+                {{ t.modal_burn_eject }}
+            </label>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeBurnModal()">{{ t.btn_cancel }}</button>
+            <button onclick="submitBurn()">{{ t.modal_burn_submit }}</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,14 @@
+<footer class="app-footer">
+    <div class="footer-content">
+        <span>{{ t.app_title }}</span>
+        <span class="footer-sep">•</span>
+        <span>{{ t.footer_subtitle | default('Optical Drive & ISO Management Service') }}</span>
+        {% if user %}
+        <span class="footer-sep">•</span>
+        <span id="ws-status-indicator" class="ws-indicator">
+            <span id="ws-status-dot" class="ws-dot connecting"></span>
+            <span id="ws-status-text">{{ t.ws_status_connecting | default('Live: подключение...') }}</span>
+        </span>
+        {% endif %}
+    </div>
+</footer>

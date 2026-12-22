@@ -1,0 +1,19 @@
+.settings-audit-card {
+    margin-top: 2rem;
+}
+
+.audit-action-tag {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    background-color: rgba(20, 184, 166, 0.14);
+    color: #2dd4bf;
+    font-family: monospace;
+    font-size: 0.82rem;
+}
+
+.audit-meta-cell {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}

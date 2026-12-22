@@ -1,0 +1,52 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/modals.css">
+<link rel="stylesheet" href="/styles/dist/storage.css">
+
+<div class="section-header">
+    <h2>{{ t.storage_mounts_title }}</h2>
+    <button onclick="openMountModal()">{{ t.storage_add_mount_btn }}</button>
+</div>
+
+<div class="grid mounts-grid" id="mounts-container"></div>
+
+<div class="card storage-dropzone" id="storage-browser-card">
+    <div class="section-header">
+        <div>
+            <h3>{{ t.storage_browser_title }}</h3>
+            <small id="current-path-label" class="storage-current-path">mounts</small>
+        </div>
+        <div class="btn-group">
+            <button id="btn-pack-selected" class="btn-teal btn-pack-selected" onclick="packSelectedToIso()">
+                {{ t.storage_pack_selected }} (<span id="selected-items-count">0</span>)
+            </button>
+            <button class="btn-secondary" onclick="browsePath('mounts')">{{ t.storage_root_mounts }}</button>
+            <button class="btn-secondary" onclick="browsePath('files')">{{ t.storage_root_files }}</button>
+            <button class="btn-secondary" id="btn-dir-up" onclick="goUpDirectory()">{{ t.storage_up }}</button>
+            <button id="btn-storage-upload" onclick="triggerStorageUpload()">{{ t.storage_upload_btn }}</button>
+            <button class="btn-teal" onclick="createNewFolder()">{{ t.storage_new_folder }}</button>
+        </div>
+    </div>
+
+    <div class="storage-drop-hint">{{ t.storage_drop_hint }}</div>
+
+    <input type="file" id="storage-upload-input" class="storage-hidden-input" multiple onchange="handleStorageFilesSelected(this)">
+
+    <div id="storage-upload-progress-wrap" class="storage-upload-wrap">
+        <div class="storage-upload-track">
+            <div id="storage-upload-progress-bar" class="storage-upload-fill"></div>
+        </div>
+        <small id="storage-upload-status-text" class="storage-upload-text"></small>
+    </div>
+
+    <div id="browser-container" class="table-responsive"></div>
+</div>
+
+{% include "parts/modal_mount.html" %}
+{% include "parts/modal_storage_burn.html" %}
+{% include "parts/modal_archive.html" %}
+{% include "parts/modal_delete_confirm.html" %}
+
+<script src="/scripts/dist/storage.js"></script>
+{% endblock %}

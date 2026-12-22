@@ -1,0 +1,56 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/login.css">
+
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-tabs">
+            <button type="button" id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">
+                {{ t.auth_tab_login }}
+            </button>
+            <button type="button" id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">
+                {{ t.auth_tab_register }}
+            </button>
+        </div>
+
+        <form id="form-login" class="auth-form" onsubmit="submitLogin(event)">
+            <div class="form-group">
+                <label for="login-type">{{ t.auth_account_type }}</label>
+                <select id="login-type" class="form-control">
+                    <option value="local">{{ t.auth_type_local }}</option>
+                    <option value="domain">{{ t.auth_type_domain }}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="login-username">{{ t.col_username }}</label>
+                <input type="text" id="login-username" class="form-control" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="login-password">{{ t.auth_password }}</label>
+                <input type="password" id="login-password" class="form-control" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="auth-submit-btn">{{ t.auth_btn_login }}</button>
+        </form>
+
+        <form id="form-register" class="auth-form auth-form-hidden" onsubmit="submitRegister(event)">
+            <div class="form-group">
+                <label for="reg-username">{{ t.col_username }}</label>
+                <input type="text" id="reg-username" class="form-control" minlength="3" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="reg-password">{{ t.auth_password }}</label>
+                <input type="password" id="reg-password" class="form-control" minlength="6" required autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label for="reg-password-confirm">{{ t.auth_password_confirm }}</label>
+                <input type="password" id="reg-password-confirm" class="form-control" minlength="6" required autocomplete="new-password">
+            </div>
+            <button type="submit" class="auth-submit-btn">{{ t.auth_btn_register }}</button>
+            <p class="auth-hint">{{ t.auth_first_admin_hint }}</p>
+        </form>
+    </div>
+</div>
+
+<script src="/scripts/dist/login.js"></script>
+{% endblock %}

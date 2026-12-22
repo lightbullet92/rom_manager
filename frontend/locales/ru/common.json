@@ -1,0 +1,23 @@
+{
+  "app_title": "ROM Manager",
+  "footer_subtitle": "Служба управления оптическими приводами и ISO-образами",
+  "ws_status_online": "Live: подключено",
+  "ws_status_connecting": "Live: подключение...",
+  "ws_status_offline": "Live: офлайн",
+  "nav_drives": "Приводы",
+  "nav_images": "Образы ISO",
+  "nav_storage": "Хранилище",
+  "nav_tasks": "Очередь задач",
+  "nav_settings": "Настройки",
+  "btn_refresh": "Обновить",
+  "btn_cancel": "Отмена",
+  "btn_delete": "Удалить",
+  "btn_download": "Скачать",
+  "col_name": "Имя файла",
+  "col_size": "Размер",
+  "col_modified": "Дата изменения",
+  "col_actions": "Действия",
+  "err_prefix": "Ошибка",
+  "err_net": "Сетевая ошибка",
+  "size_units": ["Б", "КБ", "МБ", "ГБ", "ТБ"]
+}

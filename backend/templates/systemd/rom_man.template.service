@@ -1,0 +1,17 @@
+[Unit]
+Description=ROM Manager DVD Drive Service
+After=network.target
+
+[Service]
+Type=simple
+User={{USER}}
+Group={{GROUP}}
+SupplementaryGroups=cdrom
+WorkingDirectory={{PROJECT_PATH}}
+Environment="PATH={{PROJECT_PATH}}/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+{{PROXY_ENV}}ExecStart={{PROJECT_PATH}}/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port {{UVICORN_PORT}} --workers 1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

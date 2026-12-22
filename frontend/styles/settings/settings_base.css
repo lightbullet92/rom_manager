@@ -1,0 +1,100 @@
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 1.5rem;
+}
+
+.settings-card-title {
+    margin-bottom: 1.15rem;
+}
+
+.settings-grid .form-group,
+.settings-system-card .form-group {
+    margin-bottom: 0.95rem;
+}
+
+.settings-grid .form-group label,
+.settings-system-card .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+}
+
+.settings-grid .form-control,
+.settings-system-card .form-control {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-size: 0.92rem;
+}
+
+.settings-grid .form-control:focus,
+.settings-system-card .form-control:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.settings-grid .form-row-2,
+.settings-system-card .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+}
+
+.settings-grid .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text-main);
+    cursor: pointer;
+    font-size: 0.92rem;
+}
+
+.settings-grid .checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.settings-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 1.15rem 0;
+}
+
+.settings-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.settings-table thead tr,
+.settings-table tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-table th {
+    padding: 0.65rem 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    white-space: nowrap;
+}
+
+.settings-table th.col-actions-right {
+    text-align: right;
+}
+
+.settings-table td {
+    padding: 0.65rem 0.5rem;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.settings-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}

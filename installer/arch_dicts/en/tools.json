@@ -1,0 +1,12 @@
+{
+  "checks/reporter.py": "Error/warning counters and formatted output",
+  "checks/check_env.py": "Python packages, FastAPI app, and CLI tools check",
+  "checks/check_docs.py": "Markdown documentation and architecture JSON dictionaries check",
+  "checks/check_assets.py": "Frontend templates, scripts, styles, and logo assets check",
+  "checks/check_system.py": "rom_man user permissions, groups, and system directories check",
+  "checks/check_runtime.py": "JSON configs, SQLite, optical drives, shares, and HTTP check",
+  "installer/config_setup.py": "Create/read settings.json, auth.json, proxy.json, database.json",
+  "installer/template_render.py": "Render Nginx and systemd templates",
+  "installer/arch_descriptions.py": "Modular descriptions JSON loader & merger for gen_arch.py",
+  "installer/arch_dicts": "Modular description JSON dictionaries by language (ru/, en/)"
+}

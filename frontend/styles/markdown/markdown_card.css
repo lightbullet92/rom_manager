@@ -1,0 +1,50 @@
+.instructions-card {
+    margin-top: 2.5rem;
+}
+
+.readme-card {
+    margin-top: 1.25rem;
+}
+
+.instructions-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    list-style: none;
+    user-select: none;
+}
+
+.instructions-summary::-webkit-details-marker {
+    display: none;
+}
+
+.instructions-summary::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 0.65rem;
+    font-size: 0.8rem;
+    color: var(--accent);
+    transition: transform 0.2s;
+}
+
+.instructions-card[open] .instructions-summary::before,
+.readme-card[open] .instructions-summary::before {
+    transform: rotate(90deg);
+}
+
+.instructions-toggle-hint {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.instructions-content {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}

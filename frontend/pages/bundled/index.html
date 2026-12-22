@@ -1,0 +1,56 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/modals.css">
+<link rel="stylesheet" href="/styles/dist/markdown.css">
+<link rel="stylesheet" href="/styles/dist/drives.css">
+
+<div class="section-header section-header-lg">
+    <h2>{{ t.nav_drives }}</h2>
+    <button onclick="loadDrives()">{{ t.btn_refresh }}</button>
+</div>
+
+<div class="grid" id="drives-container"></div>
+
+{% if instructions_html %}
+<details class="card instructions-card">
+    <summary class="instructions-summary">
+        <span>{{ t.drives_instructions_title }}</span>
+        <span class="instructions-toggle-hint">{{ t.drives_instructions_hint }}</span>
+    </summary>
+    <div class="markdown-body instructions-content">
+        {{ instructions_html | safe }}
+    </div>
+</details>
+{% endif %}
+
+{% if readme_html %}
+<details class="card readme-card">
+    <summary class="instructions-summary">
+        <span>{{ t.drives_readme_title }}</span>
+        <span class="instructions-toggle-hint">{{ t.drives_instructions_hint }}</span>
+    </summary>
+    <div class="markdown-body instructions-content">
+        {{ readme_html | safe }}
+    </div>
+</details>
+{% endif %}
+
+{% if arch_html %}
+<details class="card readme-card">
+    <summary class="instructions-summary">
+        <span>{{ t.drives_arch_title }}</span>
+        <span class="instructions-toggle-hint">{{ t.drives_instructions_hint }}</span>
+    </summary>
+    <div class="markdown-body instructions-content">
+        {{ arch_html | safe }}
+    </div>
+</details>
+{% endif %}
+
+{% include "parts/modal_burn.html" %}
+{% include "parts/modal_erase.html" %}
+{% include "parts/modal_disc_contents.html" %}
+
+<script src="/scripts/dist/drives.js"></script>
+{% endblock %}

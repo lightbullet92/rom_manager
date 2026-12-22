@@ -1,0 +1,5 @@
+{
+  "engine": "sqlite",
+  "path": "data/db/rom_manager.db",
+  "echo": false
+}

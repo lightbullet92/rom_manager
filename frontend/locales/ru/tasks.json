@@ -1,0 +1,13 @@
+{
+  "btn_clear_history": "Очистить историю",
+  "tasks_empty_title": "Очередь пуста",
+  "tasks_empty_desc": "Активных и завершенных задач пока нет.",
+  "tasks_created": "Создано",
+  "tasks_cancel": "Отменить",
+  "confirm_cancel_task": "Прервать выполнение задачи?",
+  "task_status_pending": "В очереди",
+  "task_status_running": "Выполняется",
+  "task_status_completed": "Завершено",
+  "task_status_failed": "Ошибка",
+  "task_status_cancelled": "Отменено"
+}

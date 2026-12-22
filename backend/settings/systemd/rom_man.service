@@ -1,0 +1,16 @@
+[Unit]
+Description=ROM Manager Web Service
+After=network.target
+
+[Service]
+Type=simple
+User=rom_man
+Group=rom_man
+WorkingDirectory=/ftpsd/PYTHON/rom_manager
+
+ExecStart=/ftpsd/PYTHON/rom_manager/.venv/bin/uvicorn backend.main:app --host 127.0.0.1 --port 2999 --workers 1
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

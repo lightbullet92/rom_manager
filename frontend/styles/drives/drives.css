@@ -1,0 +1,52 @@
+.drive-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 0.75rem;
+}
+
+.drive-device-path {
+    color: var(--text-muted);
+}
+
+.drive-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.drive-badge-empty {
+    background-color: #374151;
+}
+
+.drive-badge-disc {
+    background-color: #166534;
+}
+
+.drive-badge-busy {
+    background-color: #854d0e;
+}
+
+.drive-meta {
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.drive-label-value {
+    color: var(--text-main);
+}
+
+.drive-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.drives-empty-desc {
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}

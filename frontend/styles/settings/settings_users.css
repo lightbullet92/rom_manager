@@ -1,0 +1,41 @@
+.role-badge {
+    display: inline-block;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.role-badge-admin {
+    background-color: rgba(59, 130, 246, 0.18);
+    color: var(--accent);
+}
+
+.role-badge-user {
+    background-color: rgba(156, 163, 175, 0.15);
+    color: var(--text-muted);
+}
+
+.user-status-active {
+    color: #10b981;
+    font-size: 0.85rem;
+}
+
+.user-status-blocked {
+    color: #ef4444;
+    font-size: 0.85rem;
+}
+
+.users-actions-cell {
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    flex-wrap: nowrap;
+}
+
+.btn-settings-sm {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}

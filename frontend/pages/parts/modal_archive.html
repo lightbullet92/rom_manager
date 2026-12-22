@@ -1,0 +1,61 @@
+<div id="archive-modal" class="modal-backdrop">
+    <div class="card modal-box modal-box-wide">
+        <h3>{{ t.modal_arch_title }}: <span id="arch-source-label" class="modal-highlight"></span></h3>
+        <input type="hidden" id="arch-source-path">
+
+        <div class="form-group">
+            <label>{{ t.modal_arch_name }}</label>
+            <input type="text" id="arch-name-input" class="form-control" placeholder="archive.7z">
+        </div>
+
+        <div class="form-row-2">
+            <div class="form-group">
+                <label>{{ t.modal_arch_format }}</label>
+                <select id="arch-format-select" class="form-control">
+                    <option value="7z">7z (рекомендуется для томов)</option>
+                    <option value="zip">ZIP</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>{{ t.modal_arch_compression }}</label>
+                <select id="arch-level-select" class="form-control">
+                    <option value="0">{{ t.modal_arch_comp_store }}</option>
+                    <option value="1">{{ t.modal_arch_comp_fast }}</option>
+                    <option value="5">{{ t.modal_arch_comp_normal }}</option>
+                    <option value="9">{{ t.modal_arch_comp_max }}</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.modal_arch_split_preset }}</label>
+            <select id="arch-split-preset" class="form-control" onchange="toggleCustomSplitSize()">
+                <option value="">{{ t.modal_arch_split_none }}</option>
+                <option value="695">CD-R / CD-RW (695 МБ)</option>
+                <option value="4450" selected>DVD-5 — 4.7 ГБ (4450 МБ)</option>
+                <option value="8100">DVD-9 DL — 8.5 ГБ (8100 МБ)</option>
+                <option value="23800">Blu-ray BD-R — 25 ГБ (23800 МБ)</option>
+                <option value="47500">Blu-ray BD-R DL — 50 ГБ (47500 МБ)</option>
+                <option value="custom">{{ t.modal_arch_split_custom }}</option>
+            </select>
+        </div>
+
+        <div class="form-group modal-hidden" id="arch-custom-size-group">
+            <label>{{ t.modal_arch_custom_mb }}</label>
+            <input type="number" id="arch-custom-mb-input" class="form-control" min="1" max="100000" value="1000">
+        </div>
+
+        <div class="form-group">
+            <label class="checkbox-label">
+                <input type="checkbox" id="arch-pack-iso-check">
+                {{ t.modal_arch_pack_iso }}
+            </label>
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeArchiveModal()">{{ t.btn_cancel }}</button>
+            <button class="btn-teal" onclick="submitArchive()">{{ t.modal_arch_submit }}</button>
+        </div>
+    </div>
+</div>

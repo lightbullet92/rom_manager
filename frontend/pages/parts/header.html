@@ -1,0 +1,23 @@
+<header>
+    <a href="/" class="brand-logo">
+        <img src="/img/Logo.png" alt="{{ t.app_title }}">
+        <h1>{{ t.app_title }}</h1>
+    </a>
+    <div class="header-right">
+        {% include "parts/nav.html" %}
+
+        <div class="lang-switcher">
+            <a href="?lang=ru" class="{{ 'active' if lang == 'ru' else '' }}">RU</a>
+            <span class="lang-sep">|</span>
+            <a href="?lang=en" class="{{ 'active' if lang == 'en' else '' }}">EN</a>
+        </div>
+
+        {% if user %}
+        <div class="user-badge-box">
+            <span class="user-name">{{ user.username }}</span>
+            <span class="user-type">{{ t.auth_badge_domain if user.auth_type == 'domain' else t.auth_badge_local }}</span>
+            <button type="button" class="btn-logout" onclick="logoutUser()">{{ t.auth_btn_logout }}</button>
+        </div>
+        {% endif %}
+    </div>
+</header>

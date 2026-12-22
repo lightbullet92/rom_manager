@@ -1,0 +1,23 @@
+{
+  "app_title": "ROM Manager",
+  "footer_subtitle": "Optical Drive & ISO Management Service",
+  "ws_status_online": "Live: connected",
+  "ws_status_connecting": "Live: connecting...",
+  "ws_status_offline": "Live: offline",
+  "nav_drives": "Drives",
+  "nav_images": "ISO Images",
+  "nav_storage": "Storage",
+  "nav_tasks": "Task Queue",
+  "nav_settings": "Settings",
+  "btn_refresh": "Refresh",
+  "btn_cancel": "Cancel",
+  "btn_delete": "Delete",
+  "btn_download": "Download",
+  "col_name": "File Name",
+  "col_size": "Size",
+  "col_modified": "Modified",
+  "col_actions": "Actions",
+  "err_prefix": "Error",
+  "err_net": "Network error",
+  "size_units": ["B", "KB", "MB", "GB", "TB"]
+}

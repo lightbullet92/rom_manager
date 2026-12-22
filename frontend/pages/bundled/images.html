@@ -1,0 +1,68 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/modals.css">
+<link rel="stylesheet" href="/styles/dist/images.css">
+
+<div class="section-header section-header-lg">
+    <h2>{{ t.images_title }}</h2>
+    <button onclick="loadImages()">{{ t.btn_refresh }}</button>
+</div>
+
+<div class="grid images-forms-grid">
+    <div class="card">
+        <h3 class="images-card-title">{{ t.images_upload_title }}</h3>
+        <div class="form-group">
+            <label for="upload-iso-input">{{ t.images_upload_label }}</label>
+            <input type="file" id="upload-iso-input" class="form-control" accept=".iso,.img,.bin,.cue,.nrg">
+        </div>
+        <div id="upload-progress-wrap" class="upload-progress-wrap">
+            <div class="upload-progress-track">
+                <div id="upload-progress-bar" class="upload-progress-fill"></div>
+            </div>
+            <small id="upload-status-text" class="upload-status-text"></small>
+        </div>
+        <button id="btn-upload-iso" onclick="uploadExistingIso()">{{ t.images_upload_btn }}</button>
+    </div>
+
+    <div class="card">
+        <h3 class="images-card-title">{{ t.images_build_title }}</h3>
+        <div class="form-group">
+            <label for="build-files-input">{{ t.images_build_files }}</label>
+            <input type="file" id="build-files-input" class="form-control" multiple>
+        </div>
+        <div class="form-row-2">
+            <div class="form-group">
+                <label for="build-iso-name">{{ t.images_build_name }}</label>
+                <input type="text" id="build-iso-name" class="form-control" placeholder="archive_2026.iso">
+            </div>
+            <div class="form-group">
+                <label for="build-volume-label">{{ t.images_build_label }}</label>
+                <input type="text" id="build-volume-label" class="form-control" value="ROM_ARCHIVE" maxlength="32">
+            </div>
+        </div>
+        <button id="btn-build-iso" onclick="buildIsoFromFiles()">{{ t.images_build_btn }}</button>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="images-card-title">{{ t.images_list_title }}</h3>
+    <div class="table-responsive">
+        <table class="images-table">
+            <thead>
+                <tr>
+                    <th>{{ t.col_name }}</th>
+                    <th>{{ t.col_size }}</th>
+                    <th>{{ t.col_modified }}</th>
+                    <th class="col-actions-right">{{ t.col_actions }}</th>
+                </tr>
+            </thead>
+            <tbody id="images-tbody"></tbody>
+        </table>
+    </div>
+</div>
+
+{% include "parts/modal_delete_confirm.html" %}
+
+<script src="/scripts/dist/images.js"></script>
+{% endblock %}

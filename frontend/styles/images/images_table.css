@@ -1,0 +1,79 @@
+.images-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.images-table thead tr,
+.images-table tbody tr {
+    border-bottom: 1px solid var(--border);
+}
+
+.images-table th {
+    padding: 0.7rem 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.images-table th.col-actions-right {
+    text-align: right;
+}
+
+.images-table td {
+    padding: 0.7rem 0.5rem;
+    vertical-align: middle;
+}
+
+.images-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.images-date-cell {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.images-actions-cell {
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+}
+
+.images-download-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    background-color: rgba(59, 130, 246, 0.14);
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.images-download-link:hover {
+    background-color: rgba(59, 130, 246, 0.25);
+    text-decoration: none;
+}
+
+.btn-images-sm {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.images-empty-cell {
+    color: var(--text-muted);
+    padding: 1.25rem 0.5rem;
+}
+
+.images-error-cell {
+    color: #ef4444;
+    padding: 1rem 0.5rem;
+}
