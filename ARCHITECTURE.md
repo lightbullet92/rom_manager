@@ -284,7 +284,6 @@ rom_manager/
 │   └── template_render.py                            # Подстановка переменных в шаблоны Nginx и systemd
 ├── licensing/                                        # Генератор ключей Ed25519 и CLI-выпуск лицензий (.lic)
 │   ├── issued/
-│   │   └── LIC-20261223-9B3380_Light_Bullet.lic
 │   ├── .gitkeep
 │   ├── generate_keys.py                              # Генератор пары ключей Ed25519 (private_key.pem и public_key.pem)
 │   ├── issue_license.py                              # CLI-утилита выпуска подписанных файлов лицензий (.lic)

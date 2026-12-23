@@ -284,7 +284,6 @@ rom_manager/
 │   └── template_render.py                            # Render Nginx and systemd templates
 ├── licensing/                                        # Ed25519 keypair generator and CLI license issuer (.lic)
 │   ├── issued/
-│   │   └── LIC-20261223-9B3380_Light_Bullet.lic
 │   ├── .gitkeep
 │   ├── generate_keys.py                              # Ed25519 keypair generator (private_key.pem & public_key.pem)
 │   ├── issue_license.py                              # CLI utility to issue signed license files (.lic)

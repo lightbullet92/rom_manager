@@ -25,7 +25,7 @@ NO_RECURSE_DIRS = {
     "data/tmp_iso_build",
     "frontend/scripts/dist",
     "frontend/styles/dist",
-    "issued",
+    "licensing/issued",
 }
 
 def load_descriptions(lang: str) -> Dict[str, str]:
