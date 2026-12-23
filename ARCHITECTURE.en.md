@@ -145,7 +145,6 @@ rom_manager/
 │   ├── img/                                          # Logo.png asset (used for header and favicon)
 │   ├── mounts/                                       # Per-user network shares mount points (SMB/NFS)
 │   ├── tmp_iso_build/                                # Temporary staging directory for ISO and volume builds
-│   ├── license.lic
 │   └── mounted_shares.json                           # Active mounted shares runtime state
 ├── frontend/                                         # Client-side assets (HTML templates, CSS, JS, locales)
 │   ├── locales/                                      # Modular UI translations (ru/, en/)
@@ -289,7 +288,6 @@ rom_manager/
 │   ├── .gitkeep
 │   ├── generate_keys.py                              # Ed25519 keypair generator (private_key.pem & public_key.pem)
 │   ├── issue_license.py                              # CLI utility to issue signed license files (.lic)
-│   ├── private_key.pem
 │   └── public_key.pem                                # Public key for license signature verification
 ├── .gitignore                                        # Git ignore rules
 ├── ARCHITECTURE.en.md                                # Project architecture and file tree (EN)

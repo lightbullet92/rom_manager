@@ -12,6 +12,8 @@ IGNORE_NAMES = {
     "__pycache__",
     ".pytest_cache",
     ".DS_Store",
+    "private_key.pem",
+    "license.lic",
 }
 
 NO_RECURSE_DIRS = {
@@ -23,6 +25,7 @@ NO_RECURSE_DIRS = {
     "data/tmp_iso_build",
     "frontend/scripts/dist",
     "frontend/styles/dist",
+    "issued",
 }
 
 def load_descriptions(lang: str) -> Dict[str, str]:

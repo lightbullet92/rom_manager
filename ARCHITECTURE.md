@@ -145,7 +145,6 @@ rom_manager/
 │   ├── img/                                          # Логотип Logo.png (используется для шапки и favicon)
 │   ├── mounts/                                       # Персональные точки монтирования сетевых папок (SMB/NFS)
 │   ├── tmp_iso_build/                                # Временная директория для сборки ISO и томов
-│   ├── license.lic
 │   └── mounted_shares.json                           # Актуальное состояние примонтированных шар
 ├── frontend/                                         # Клиентская часть (HTML-шаблоны, CSS, JS, локализации)
 │   ├── locales/                                      # Модульные переводы интерфейса (ru/, en/)
@@ -289,7 +288,6 @@ rom_manager/
 │   ├── .gitkeep
 │   ├── generate_keys.py                              # Генератор пары ключей Ed25519 (private_key.pem и public_key.pem)
 │   ├── issue_license.py                              # CLI-утилита выпуска подписанных файлов лицензий (.lic)
-│   ├── private_key.pem
 │   └── public_key.pem                                # Публичный ключ проверки подписи лицензий
 ├── .gitignore                                        # Исключения для Git
 ├── ARCHITECTURE.en.md                                # Архитектура и дерево файлов проекта (EN)
