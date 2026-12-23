@@ -15,7 +15,7 @@ async function loadAuditLogs() {
 
         tbody.innerHTML = logs.map(item => `
             <tr>
-                <td class="audit-meta-cell">${item.timestamp}</td>
+                <td class="audit-meta-cell">${item.created_at || item.timestamp || item.time || '—'}</td>
                 <td><strong>${item.username}</strong></td>
                 <td><span class="audit-action-tag">${item.action}</span></td>
                 <td>${item.target || '—'}</td>
