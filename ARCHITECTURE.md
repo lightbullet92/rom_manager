@@ -285,8 +285,8 @@ rom_manager/
 │   ├── arch_descriptions.py                          # Загрузчик и объединитель словарей описаний для gen_arch.py
 │   ├── config_setup.py                               # Создание/чтение settings.json, auth.json, proxy.json, database.json
 │   └── template_render.py                            # Подстановка переменных в шаблоны Nginx и systemd
-├── licensing/                                        # Генератор ключей Ed25519 и CLI-выпуск лицензий (.lic)
-│   ├── issued/
+├── licensing/                                        # Генератор ключей Ed25519, выпуск лицензий и сборка дистрибутива
+│   ├── export_appliance.sh                           # Скрипт сборки чистого клиентского или открытого (--open) дистрибутива
 │   ├── generate_keys.py                              # Генератор пары ключей Ed25519 (private_key.pem и public_key.pem)
 │   ├── issue_license.py                              # CLI-утилита выпуска подписанных файлов лицензий (.lic)
 │   └── public_key.pem                                # Публичный ключ проверки подписи лицензий

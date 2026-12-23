@@ -13,7 +13,10 @@ IGNORE_NAMES = {
     ".pytest_cache",
     ".DS_Store",
     "private_key.pem",
+    "issued",
+    "releases",
     "license.lic",
+    "Logo.default.png",
     ".gitkeep",
 }
 
@@ -26,7 +29,6 @@ NO_RECURSE_DIRS = {
     "data/tmp_iso_build",
     "frontend/scripts/dist",
     "frontend/styles/dist",
-    "licensing/issued",
 }
 
 def load_descriptions(lang: str) -> Dict[str, str]:

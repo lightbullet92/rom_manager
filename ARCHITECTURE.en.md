@@ -285,8 +285,8 @@ rom_manager/
 │   ├── arch_descriptions.py                          # Modular descriptions JSON loader & merger for gen_arch.py
 │   ├── config_setup.py                               # Create/read settings.json, auth.json, proxy.json, database.json
 │   └── template_render.py                            # Render Nginx and systemd templates
-├── licensing/                                        # Ed25519 keypair generator and CLI license issuer (.lic)
-│   ├── issued/
+├── licensing/                                        # Ed25519 keypair generator, license issuer & appliance packager
+│   ├── export_appliance.sh                           # Packager script for clean commercial or unrestricted (--open) builds
 │   ├── generate_keys.py                              # Ed25519 keypair generator (private_key.pem & public_key.pem)
 │   ├── issue_license.py                              # CLI utility to issue signed license files (.lic)
 │   └── public_key.pem                                # Public key for license signature verification
