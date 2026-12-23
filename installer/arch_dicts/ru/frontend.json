@@ -11,6 +11,7 @@
   "frontend/pages/parts/modal_mount.html": "Модальное окно подключения сетевой шары",
   "frontend/pages/parts/modal_storage_burn.html": "Модальное окно прожига ISO из проводника",
   "frontend/pages/parts/settings_system.html": "Блок мониторинга сервера, сети br0, диагностики, питания и обновлений",
+  "frontend/pages/parts/page_markdown.html": "Блок автоподгрузки локализованного Markdown-описания страницы",
   "frontend/pages/templates": "Базовый макет base.html",
 
   "frontend/scripts": "Общие скрипты и модульные подпапки страниц",

@@ -19,6 +19,7 @@
   "ARCHITECTURE.en.md": "Project architecture and file tree (EN)",
   "INSTRUCTIONS.md": "User manual (RU)",
   "INSTRUCTIONS.en.md": "User manual (EN)",
+  "data/content": "Localized Markdown content blocks for HTML pages (pages/{ru,en}/*.md)",
   "data/db": "SQLite database (rom_manager.db)",
   "data/files": "Per-user local ISO images storage",
   "data/img": "Logo.png asset (used for header and favicon)",

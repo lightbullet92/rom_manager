@@ -11,6 +11,7 @@
   "frontend/pages/parts/modal_mount.html": "Network share mount modal",
   "frontend/pages/parts/modal_storage_burn.html": "Explorer ISO burn modal",
   "frontend/pages/parts/settings_system.html": "Server metrics, br0 network, diagnostics, power, and update panel",
+  "frontend/pages/parts/page_markdown.html": "Auto-loaded localized Markdown content block for HTML pages",
   "frontend/pages/templates": "Base layout template (base.html)",
 
   "frontend/scripts": "Shared scripts and page-grouped JS modules",

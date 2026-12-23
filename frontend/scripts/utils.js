@@ -25,3 +25,17 @@ async function logoutUser() {
 }
 
 const logout = logoutUser;
+
+function updateFileLabel(input, labelId, isMultiple = false) {
+    const span = document.getElementById(labelId);
+    if (!span) return;
+    if (!input.files || input.files.length === 0) {
+        span.textContent = tr('file_not_chosen', 'Файл не выбран');
+        return;
+    }
+    if (isMultiple && input.files.length > 1) {
+        span.textContent = `${tr('files_chosen_count', 'Выбрано файлов')}: ${input.files.length}`;
+    } else {
+        span.textContent = input.files[0].name;
+    }
+}

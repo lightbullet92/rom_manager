@@ -19,6 +19,7 @@
   "ARCHITECTURE.en.md": "Архитектура и дерево файлов проекта (EN)",
   "INSTRUCTIONS.md": "Руководство пользователя (RU)",
   "INSTRUCTIONS.en.md": "Руководство пользователя (EN)",
+  "data/content": "Локализованные Markdown-блоки для HTML-страниц (pages/{ru,en}/*.md)",
   "data/db": "База данных SQLite (rom_manager.db)",
   "data/files": "Персональные хранилища ISO-образов пользователей",
   "data/img": "Логотип Logo.png (используется для шапки и favicon)",

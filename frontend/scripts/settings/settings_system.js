@@ -2,8 +2,11 @@ function formatUptime(sec) {
     const days = Math.floor(sec / 86400);
     const hrs = Math.floor((sec % 86400) / 3600);
     const mins = Math.floor((sec % 3600) / 60);
-    if (days > 0) return `${days}д ${hrs}ч ${mins}м`;
-    return `${hrs}ч ${mins}м`;
+    const dStr = tr('unit_days', 'д');
+    const hStr = tr('unit_hours', 'ч');
+    const mStr = tr('unit_mins', 'м');
+    if (days > 0) return `${days}${dStr} ${hrs}${hStr} ${mins}${mStr}`;
+    return `${hrs}${hStr} ${mins}${mStr}`;
 }
 
 function toggleStaticNetFields() {

@@ -6,47 +6,54 @@
 
 <div class="section-header section-header-lg">
     <h2>{{ t.images_title }}</h2>
-    <button onclick="loadImages()">{{ t.btn_refresh }}</button>
+    <button class="btn-secondary" onclick="loadImages()">{{ t.btn_refresh }}</button>
 </div>
 
-<div class="grid images-forms-grid">
-    <div class="card">
-        <h3 class="images-card-title">{{ t.images_upload_title }}</h3>
+{% include "parts/page_markdown.html" %}
+
+<div class="grid images-grid">
+    <div class="card images-form-card">
+        <h3>{{ t.images_upload_title }}</h3>
         <div class="form-group">
-            <label for="upload-iso-input">{{ t.images_upload_label }}</label>
-            <input type="file" id="upload-iso-input" class="form-control" accept=".iso,.img,.bin,.cue,.nrg">
+            <div class="file-upload-wrapper">
+                <input type="file" id="upload-iso-input" accept=".iso,.img,.bin,.cue,.nrg" hidden onchange="updateFileLabel(this, 'upload-iso-name')">
+                <label for="upload-iso-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                <span id="upload-iso-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+            </div>
         </div>
+        <button id="btn-upload-iso" class="btn-full" onclick="uploadExistingIso()">{{ t.images_upload_btn }}</button>
+
         <div id="upload-progress-wrap" class="upload-progress-wrap">
-            <div class="upload-progress-track">
-                <div id="upload-progress-bar" class="upload-progress-fill"></div>
+            <div class="progress-track">
+                <div id="upload-progress-bar" class="progress-fill"></div>
             </div>
             <small id="upload-status-text" class="upload-status-text"></small>
         </div>
-        <button id="btn-upload-iso" onclick="uploadExistingIso()">{{ t.images_upload_btn }}</button>
     </div>
 
-    <div class="card">
-        <h3 class="images-card-title">{{ t.images_build_title }}</h3>
+    <div class="card images-form-card">
+        <h3>{{ t.images_build_title }}</h3>
         <div class="form-group">
-            <label for="build-files-input">{{ t.images_build_files }}</label>
-            <input type="file" id="build-files-input" class="form-control" multiple>
+            <div class="file-upload-wrapper">
+                <input type="file" id="build-files-input" multiple hidden onchange="updateFileLabel(this, 'build-files-name', true)">
+                <label for="build-files-input" class="file-upload-btn">{{ t.btn_choose_files }}</label>
+                <span id="build-files-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+            </div>
         </div>
         <div class="form-row-2">
             <div class="form-group">
-                <label for="build-iso-name">{{ t.images_build_name }}</label>
-                <input type="text" id="build-iso-name" class="form-control" placeholder="archive_2026.iso">
+                <input type="text" id="build-iso-name" class="form-control" value="archive_2026.iso" placeholder="archive_2026.iso">
             </div>
             <div class="form-group">
-                <label for="build-volume-label">{{ t.images_build_label }}</label>
-                <input type="text" id="build-volume-label" class="form-control" value="ROM_ARCHIVE" maxlength="32">
+                <input type="text" id="build-volume-label" class="form-control" value="ROM_ARCHIVE" placeholder="ROM_ARCHIVE">
             </div>
         </div>
-        <button id="btn-build-iso" onclick="buildIsoFromFiles()">{{ t.images_build_btn }}</button>
+        <button id="btn-build-iso" class="btn-full" onclick="buildIsoFromFiles()">{{ t.images_build_btn }}</button>
     </div>
 </div>
 
 <div class="card">
-    <h3 class="images-card-title">{{ t.images_list_title }}</h3>
+    <h3>{{ t.images_list_title }}</h3>
     <div class="table-responsive">
         <table class="images-table">
             <thead>

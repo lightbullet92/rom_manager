@@ -44,11 +44,11 @@
     font-size: 0.82rem;
 }
 
-.btn-hidden {
-    display: none;
-}
-
 .sys-tar-row button {
     white-space: nowrap;
     flex-shrink: 0;
+}
+
+.btn-hidden {
+    display: none;
 }

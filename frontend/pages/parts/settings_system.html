@@ -118,7 +118,11 @@
             <div>
                 <p class="sys-maint-desc">{{ t.sys_upd_tar_hint }}</p>
                 <div class="sys-tar-row">
-                    <input type="file" id="upd-tar-input" class="form-control" accept=".tar.gz,.tgz">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="upd-tar-input" accept=".tar.gz,.tgz" hidden onchange="updateFileLabel(this, 'upd-tar-name')">
+                        <label for="upd-tar-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                        <span id="upd-tar-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+                    </div>
                     <button type="button" id="btn-upload-tar-update" onclick="uploadTarAppUpdate()">
                         {{ t.sys_upd_btn_tar }}
                     </button>

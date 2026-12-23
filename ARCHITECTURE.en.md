@@ -136,11 +136,7 @@ rom_manager/
 │   ├── check_system.py                               # rom_man user permissions, groups, and system directories check
 │   └── reporter.py                                   # Error/warning counters and formatted output
 ├── data/                                             # Runtime data, SQLite database, ISO images, and mount points
-│   ├── content/
-│   │   ├── main/
-│   │   └── pages/
-│   │       ├── en/
-│   │       └── ru/
+│   ├── content/                                      # Localized Markdown content blocks for HTML pages (pages/{ru,en}/*.md)
 │   ├── db/                                           # SQLite database (rom_manager.db)
 │   ├── files/                                        # Per-user local ISO images storage
 │   ├── img/                                          # Logo.png asset (used for header and favicon)
@@ -156,7 +152,8 @@ rom_manager/
 │   │   │   ├── images.json
 │   │   │   ├── settings.json
 │   │   │   ├── storage.json
-│   │   │   └── tasks.json
+│   │   │   ├── tasks.json
+│   │   │   └── zz_uploads.json
 │   │   └── ru/
 │   │       ├── auth.json
 │   │       ├── common.json
@@ -164,7 +161,8 @@ rom_manager/
 │   │       ├── images.json
 │   │       ├── settings.json
 │   │       ├── storage.json
-│   │       └── tasks.json
+│   │       ├── tasks.json
+│   │       └── zz_uploads.json
 │   ├── pages/                                        # Jinja2 HTML templates
 │   │   ├── bundled/                                  # Main HTML pages (index, images, storage, tasks, settings, login)
 │   │   │   ├── images.html
@@ -184,6 +182,7 @@ rom_manager/
 │   │   │   ├── modal_mount.html                      # Network share mount modal
 │   │   │   ├── modal_storage_burn.html               # Explorer ISO burn modal
 │   │   │   ├── nav.html
+│   │   │   ├── page_markdown.html                    # Auto-loaded localized Markdown content block for HTML pages
 │   │   │   └── settings_system.html                  # Server metrics, br0 network, diagnostics, power, and update panel
 │   │   └── templates/                                # Base layout template (base.html)
 │   │       └── base.html

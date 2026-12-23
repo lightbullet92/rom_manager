@@ -1,0 +1,8 @@
+{% if page_md_html %}
+<link rel="stylesheet" href="/styles/dist/markdown.css">
+<div class="card page-md-card">
+    <div class="markdown-body">
+        {{ page_md_html | safe }}
+    </div>
+</div>
+{% endif %}

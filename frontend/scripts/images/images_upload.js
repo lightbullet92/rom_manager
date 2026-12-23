@@ -34,6 +34,8 @@ function uploadExistingIso() {
         if (xhr.status >= 200 && xhr.status < 300) {
             statusText.textContent = tr('images_upload_done', 'Файл успешно загружен!');
             input.value = '';
+            const labelSpan = document.getElementById('upload-iso-name');
+            if (labelSpan) labelSpan.textContent = tr('file_not_chosen', 'Файл не выбран');
             loadImages();
             setTimeout(() => { wrap.style.display = 'none'; }, 2500);
         } else {

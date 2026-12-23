@@ -10,6 +10,8 @@
     <button onclick="loadDrives()">{{ t.btn_refresh }}</button>
 </div>
 
+{% include "parts/page_markdown.html" %}
+
 <div class="grid" id="drives-container"></div>
 
 {% if instructions_html %}

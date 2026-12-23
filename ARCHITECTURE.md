@@ -136,11 +136,7 @@ rom_manager/
 │   ├── check_system.py                               # Проверка прав пользователя rom_man, групп и системных директорий
 │   └── reporter.py                                   # Счётчики ошибок/предупреждений и вывод логов
 ├── data/                                             # Рабочие данные, БД, образы и точки монтирования
-│   ├── content/
-│   │   ├── main/
-│   │   └── pages/
-│   │       ├── en/
-│   │       └── ru/
+│   ├── content/                                      # Локализованные Markdown-блоки для HTML-страниц (pages/{ru,en}/*.md)
 │   ├── db/                                           # База данных SQLite (rom_manager.db)
 │   ├── files/                                        # Персональные хранилища ISO-образов пользователей
 │   ├── img/                                          # Логотип Logo.png (используется для шапки и favicon)
@@ -156,7 +152,8 @@ rom_manager/
 │   │   │   ├── images.json
 │   │   │   ├── settings.json
 │   │   │   ├── storage.json
-│   │   │   └── tasks.json
+│   │   │   ├── tasks.json
+│   │   │   └── zz_uploads.json
 │   │   └── ru/
 │   │       ├── auth.json
 │   │       ├── common.json
@@ -164,7 +161,8 @@ rom_manager/
 │   │       ├── images.json
 │   │       ├── settings.json
 │   │       ├── storage.json
-│   │       └── tasks.json
+│   │       ├── tasks.json
+│   │       └── zz_uploads.json
 │   ├── pages/                                        # HTML-шаблоны Jinja2
 │   │   ├── bundled/                                  # Основные HTML-страницы (index, images, storage, tasks, settings, login)
 │   │   │   ├── images.html
@@ -184,6 +182,7 @@ rom_manager/
 │   │   │   ├── modal_mount.html                      # Модальное окно подключения сетевой шары
 │   │   │   ├── modal_storage_burn.html               # Модальное окно прожига ISO из проводника
 │   │   │   ├── nav.html
+│   │   │   ├── page_markdown.html                    # Блок автоподгрузки локализованного Markdown-описания страницы
 │   │   │   └── settings_system.html                  # Блок мониторинга сервера, сети br0, диагностики, питания и обновлений
 │   │   └── templates/                                # Базовый макет base.html
 │   │       └── base.html

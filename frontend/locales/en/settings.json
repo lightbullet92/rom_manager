@@ -64,5 +64,8 @@
   "sys_upd_choose_tar": "Select a release archive (.tar.gz)",
   "sys_upd_confirm_git": "Pull updates from the Git repository and restart the ROM Manager service?",
   "sys_upd_confirm_tar": "Install update from archive and restart the ROM Manager service?",
-  "sys_upd_done_reload": "Update installed successfully! Reloading page shortly."
+  "sys_upd_done_reload": "Update installed successfully! Reloading page shortly.",
+  "unit_days": "d",
+  "unit_hours": "h",
+  "unit_mins": "m"
 }

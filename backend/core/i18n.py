@@ -1,83 +1,97 @@
 import json
-from typing import Optional
+from pathlib import Path
+from typing import Any, Dict, Optional
+import markdown
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from backend.core.config import LOCALES_DIR
+from backend.core.config import DATA_DIR, FRONTEND_DIR
 
-DEFAULT_LANG = "ru"
+LOCALES_DIR = FRONTEND_DIR / "locales"
+PAGES_DIR = FRONTEND_DIR / "pages"
+CONTENT_PAGES_DIR = DATA_DIR / "content" / "pages"
 
+templates = Jinja2Templates(directory=str(PAGES_DIR))
 
-def get_supported_langs() -> set[str]:
-    """Автоматически определяет доступные языки по подпапкам в frontend/locales/."""
-    if not LOCALES_DIR.exists():
-        return {DEFAULT_LANG}
-    langs = {p.name for p in LOCALES_DIR.iterdir() if p.is_dir()}
-    return langs or {DEFAULT_LANG}
-
-
-def resolve_lang(request: Request, lang: Optional[str] = None) -> str:
-    """Определяет актуальный язык: query-параметр -> cookie -> язык по умолчанию."""
-    supported = get_supported_langs()
-    if lang in supported:
-        return lang
-    cookie_lang = request.cookies.get("lang")
-    if cookie_lang in supported:
+def detect_language(request: Request) -> str:
+    query_lang = (request.query_params.get("lang") or "").strip().lower()
+    if query_lang in ("ru", "en"):
+        return query_lang
+    cookie_lang = (request.cookies.get("rom_lang") or "").strip().lower()
+    if cookie_lang in ("ru", "en"):
         return cookie_lang
-    return DEFAULT_LANG
+    accept = (request.headers.get("accept-language") or "").lower()
+    if accept.startswith("en"):
+        return "en"
+    return "ru"
 
-
-def _read_lang_dir(lang: str) -> dict:
-    """Читает и объединяет все *.json файлы из папки frontend/locales/{lang}/."""
-    merged: dict = {}
-    lang_dir = LOCALES_DIR / lang
-    if not lang_dir.is_dir():
-        return merged
-
-    for json_file in sorted(lang_dir.glob("*.json")):
-        with open(json_file, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            if isinstance(data, dict):
-                merged.update(data)
+def load_translations(lang: str) -> Dict[str, str]:
+    lang_code = lang if lang in ("ru", "en") else "ru"
+    merged: Dict[str, str] = {}
+    for search_lang in ("ru", lang_code) if lang_code != "ru" else ("ru",):
+        lang_dir = LOCALES_DIR / search_lang
+        if lang_dir.exists() and lang_dir.is_dir():
+            for jf in sorted(lang_dir.glob("*.json"), key=lambda p: p.name.lower()):
+                try:
+                    data = json.loads(jf.read_text(encoding="utf-8"))
+                    if isinstance(data, dict):
+                        merged.update(data)
+                except (json.JSONDecodeError, OSError):
+                    continue
     return merged
 
+def load_page_markdown(page_name: str, lang: str) -> str:
+    """Ищет data/content/pages/<lang>/<page_name>.md строго для текущего языка."""
+    lang_code = lang if lang in ("ru", "en") else "ru"
+    clean_stem = Path(page_name).stem
+    md_file = CONTENT_PAGES_DIR / lang_code / f"{clean_stem}.md"
+    if not md_file.exists() or not md_file.is_file():
+        return ""
 
-def load_locale(lang: str) -> dict:
-    """Загружает базовый язык и накладывает поверх него переводы выбранного языка."""
-    translations = _read_lang_dir(DEFAULT_LANG)
-    if lang != DEFAULT_LANG:
-        translations.update(_read_lang_dir(lang))
-    return translations
+    raw_md = md_file.read_text(encoding="utf-8").strip()
+    if not raw_md:
+        return ""
+    return markdown.markdown(
+        raw_md,
+        extensions=["fenced_code", "tables", "nl2br"],
+    )
 
-
-def render_localized_page(
-    templates: Jinja2Templates,
+def render_page(
     request: Request,
     template_name: str,
-    active_page: str,
-    lang: Optional[str] = None,
-    extra_context: Optional[dict] = None,
+    context: Optional[Dict[str, Any]] = None,
+    status_code: int = 200,
 ) -> HTMLResponse:
-    """Рендерит HTML-шаблон с подставленными переводами, текущим пользователем и cookie языка."""
-    supported = get_supported_langs()
-    current_lang = resolve_lang(request, lang)
-    translations = load_locale(current_lang)
+    lang = detect_language(request)
+    translations = load_translations(lang)
+    page_stem = Path(template_name).stem
 
-    context = {
+    ctx: Dict[str, Any] = {
+        "request": request,
+        "lang": lang,
         "t": translations,
-        "lang": current_lang,
-        "active_page": active_page,
         "user": getattr(request.state, "user", None),
+        "page_md_html": load_page_markdown(page_stem, lang),
     }
-    if extra_context:
-        context.update(extra_context)
+    if context:
+        ctx.update(context)
 
     response = templates.TemplateResponse(
         request=request,
         name=template_name,
-        context=context,
+        context=ctx,
+        status_code=status_code,
     )
-    if lang in supported:
-        response.set_cookie(key="lang", value=current_lang, max_age=60 * 60 * 24 * 30)
+
+    query_lang = (request.query_params.get("lang") or "").strip().lower()
+    if query_lang in ("ru", "en"):
+        response.set_cookie(
+            key="rom_lang",
+            value=query_lang,
+            max_age=365 * 24 * 3600,
+            path="/",
+            samesite="lax",
+        )
+
     return response

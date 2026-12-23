@@ -19,6 +19,7 @@ NO_RECURSE_DIRS = {
     "data/files",
     "data/img",
     "data/mounts",
+    "data/content",
     "data/tmp_iso_build",
     "frontend/scripts/dist",
     "frontend/styles/dist",

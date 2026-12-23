@@ -48,3 +48,18 @@
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
 }
+
+.page-md-card {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--accent);
+    padding: 1.15rem 1.35rem;
+}
+
+.page-md-card .markdown-body > *:first-child {
+    margin-top: 0;
+}
+
+.page-md-card .markdown-body > *:last-child {
+    margin-bottom: 0;
+}
