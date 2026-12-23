@@ -29,6 +29,7 @@ rom_manager/
 │   │   │   ├── __init__.py
 │   │   │   ├── router.py                             # Admin sub-routers aggregator
 │   │   │   ├── router_audit.py                       # Audit log viewer and cleanup endpoints
+│   │   │   ├── router_branding.py
 │   │   │   ├── router_settings.py                    # Auth settings, session TTL, and AD/LDAP connection test
 │   │   │   ├── router_system.py                      # Server metrics, br0 network, diagnostics, and power API
 │   │   │   ├── router_update.py                      # Software update check and installation API (Git & .tar.gz)
@@ -205,6 +206,7 @@ rom_manager/
 │   │   │   ├── settings.js                           # Settings page entry point and initialization
 │   │   │   ├── settings_audit.js                     # Audit log loader and cleanup handlers
 │   │   │   ├── settings_auth.js                      # Auth settings manager and AD/LDAP connection tester
+│   │   │   ├── settings_branding.js
 │   │   │   ├── settings_system.js                    # Resource monitoring, br0 bridge config, and power control logic
 │   │   │   ├── settings_update.js                    # Git and .tar.gz update check and installation handlers
 │   │   │   └── settings_users.js                     # Local users CRUD management logic

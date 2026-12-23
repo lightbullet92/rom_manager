@@ -130,4 +130,39 @@
             </div>
         </div>
     </div>
+    <div class="sys-panel sys-update-panel">
+        <div class="sys-panel-head">
+            <h4>{{ t.sys_brand_title }}</h4>
+            <button type="button" class="btn-secondary btn-settings-sm" onclick="resetBrandingDefaults()">
+                {{ t.sys_brand_reset_btn }}
+            </button>
+        </div>
+
+        <div class="sys-update-grid">
+            <div>
+                <div class="form-group">
+                    <label for="brand-app-title">{{ t.sys_brand_name_label }}</label>
+                    <div class="sys-tar-row">
+                        <input type="text" id="brand-app-title" class="form-control" maxlength="64" value="{{ app_title }}">
+                        <button type="button" onclick="saveBrandingTitle()">{{ t.btn_save or 'Сохранить' }}</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="form-group">
+                    <label>{{ t.sys_brand_logo_label }}</label>
+                    <div class="sys-tar-row">
+                        <img id="brand-logo-preview" src="{{ logo_url }}" alt="Logo" class="brand-logo-preview">
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="brand-logo-input" accept=".png,.jpg,.jpeg,.webp,.svg" hidden onchange="updateFileLabel(this, 'brand-logo-name')">
+                            <label for="brand-logo-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                            <span id="brand-logo-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+                        </div>
+                        <button type="button" onclick="uploadBrandingLogo()">{{ t.sys_brand_upload_btn }}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

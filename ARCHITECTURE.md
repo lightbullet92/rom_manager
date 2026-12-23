@@ -29,6 +29,7 @@ rom_manager/
 │   │   │   ├── __init__.py
 │   │   │   ├── router.py                             # Агрегатор подроутеров админки
 │   │   │   ├── router_audit.py                       # Просмотр и очистка журнала аудита
+│   │   │   ├── router_branding.py
 │   │   │   ├── router_settings.py                    # Настройки входа, сессий и тест AD/LDAP
 │   │   │   ├── router_system.py                      # API мониторинга сервера, сети br0, диагностики и питания
 │   │   │   ├── router_update.py                      # API проверки и установки обновлений (Git и .tar.gz)
@@ -205,6 +206,7 @@ rom_manager/
 │   │   │   ├── settings.js                           # Точка входа и инициализация страницы настроек
 │   │   │   ├── settings_audit.js                     # Загрузка и очистка журнала аудита
 │   │   │   ├── settings_auth.js                      # Управление настройками входа и проверка AD/LDAP
+│   │   │   ├── settings_branding.js
 │   │   │   ├── settings_system.js                    # Мониторинг ресурсов, настройка br0 и управление питанием
 │   │   │   ├── settings_update.js                    # Логика проверки и установки обновлений (Git и .tar.gz)
 │   │   │   └── settings_users.js                     # CRUD-управление локальными пользователями

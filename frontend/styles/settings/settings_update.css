@@ -52,3 +52,14 @@
 .btn-hidden {
     display: none;
 }
+
+.brand-logo-preview {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-color);
+    padding: 3px;
+    flex-shrink: 0;
+}

@@ -38,3 +38,6 @@ class NetworkBr0Update(BaseModel):
     netmask: str = ""
     gateway: str = ""
     dns_nameservers: str = ""
+
+class BrandingUpdate(BaseModel):
+    app_title: str = Field(..., min_length=1, max_length=64)

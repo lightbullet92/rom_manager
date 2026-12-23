@@ -67,5 +67,13 @@
   "sys_upd_done_reload": "Update installed successfully! Reloading page shortly.",
   "unit_days": "d",
   "unit_hours": "h",
-  "unit_mins": "m"
+  "unit_mins": "m",
+  "sys_brand_title": "Branding & Appearance",
+  "sys_brand_name_label": "Application Title (header & browser tab)",
+  "sys_brand_logo_label": "Organization Logo (PNG / SVG / WEBP)",
+  "sys_brand_upload_btn": "Upload Logo",
+  "sys_brand_reset_btn": "Reset to Defaults",
+  "sys_brand_empty_title": "Enter application title",
+  "sys_brand_choose_logo": "Select a logo file (PNG, SVG, JPG, WEBP)",
+  "sys_brand_confirm_reset": "Reset application title and logo to defaults?"
 }

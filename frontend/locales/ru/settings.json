@@ -67,5 +67,13 @@
   "sys_upd_done_reload": "Обновление успешно установлено! Страница перезагрузится через несколько секунд.",
   "unit_days": "д",
   "unit_hours": "ч",
-  "unit_mins": "м"
+  "unit_mins": "м",
+  "sys_brand_title": "Брендинг и оформление интерфейса",
+  "sys_brand_name_label": "Название системы (в шапке и вкладке браузера)",
+  "sys_brand_logo_label": "Логотип организации (PNG / SVG / WEBP)",
+  "sys_brand_upload_btn": "Загрузить логотип",
+  "sys_brand_reset_btn": "Сбросить по умолчанию",
+  "sys_brand_empty_title": "Введите название приложения",
+  "sys_brand_choose_logo": "Выберите файл логотипа (PNG, SVG, JPG, WEBP)",
+  "sys_brand_confirm_reset": "Сбросить название и логотип на значения по умолчанию?"
 }

@@ -13,8 +13,8 @@
     margin-bottom: 0.95rem;
 }
 
-.settings-grid .form-group label,
-.settings-system-card .form-group label {
+.settings-grid .form-group label:not(.file-upload-btn),
+.settings-system-card .form-group label:not(.file-upload-btn) {
     display: block;
     font-size: 0.88rem;
     color: var(--text-muted);

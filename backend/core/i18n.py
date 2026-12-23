@@ -6,13 +6,32 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from backend.core.config import DATA_DIR, FRONTEND_DIR
+from backend.core.config import DATA_DIR, FRONTEND_DIR, IMG_DIR, SETTINGS_DIR
 
 LOCALES_DIR = FRONTEND_DIR / "locales"
 PAGES_DIR = FRONTEND_DIR / "pages"
 CONTENT_PAGES_DIR = DATA_DIR / "content" / "pages"
 
 templates = Jinja2Templates(directory=str(PAGES_DIR))
+
+def _get_branding_context() -> Dict[str, Any]:
+    app_title = "ROM Manager"
+    settings_file = SETTINGS_DIR / "settings.json"
+    if settings_file.exists():
+        try:
+            data = json.loads(settings_file.read_text(encoding="utf-8"))
+            custom_title = str(data.get("app_title") or "").strip()
+            if custom_title:
+                app_title = custom_title
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    logo_file = IMG_DIR / "Logo.png"
+    logo_v = int(logo_file.stat().st_mtime) if logo_file.exists() else 1
+    return {
+        "app_title": app_title,
+        "logo_url": f"/img/Logo.png?v={logo_v}",
+    }
 
 def detect_language(request: Request) -> str:
     query_lang = (request.query_params.get("lang") or "").strip().lower()
@@ -42,7 +61,6 @@ def load_translations(lang: str) -> Dict[str, str]:
     return merged
 
 def load_page_markdown(page_name: str, lang: str) -> str:
-    """Ищет data/content/pages/<lang>/<page_name>.md строго для текущего языка."""
     lang_code = lang if lang in ("ru", "en") else "ru"
     clean_stem = Path(page_name).stem
     md_file = CONTENT_PAGES_DIR / lang_code / f"{clean_stem}.md"
@@ -66,6 +84,7 @@ def render_page(
     lang = detect_language(request)
     translations = load_translations(lang)
     page_stem = Path(template_name).stem
+    branding = _get_branding_context()
 
     ctx: Dict[str, Any] = {
         "request": request,
@@ -73,6 +92,7 @@ def render_page(
         "t": translations,
         "user": getattr(request.state, "user", None),
         "page_md_html": load_page_markdown(page_stem, lang),
+        **branding,
     }
     if context:
         ctx.update(context)
