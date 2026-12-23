@@ -114,7 +114,6 @@ rom_manager/
 │   │   │   └── proxy.json
 │   │   ├── systemd/
 │   │   │   └── rom_man.service
-│   │   ├── .gitkeep
 │   │   ├── auth.json
 │   │   ├── mounts.json
 │   │   └── settings.json
@@ -284,7 +283,6 @@ rom_manager/
 │   └── template_render.py                            # Подстановка переменных в шаблоны Nginx и systemd
 ├── licensing/                                        # Генератор ключей Ed25519 и CLI-выпуск лицензий (.lic)
 │   ├── issued/
-│   ├── .gitkeep
 │   ├── generate_keys.py                              # Генератор пары ключей Ed25519 (private_key.pem и public_key.pem)
 │   ├── issue_license.py                              # CLI-утилита выпуска подписанных файлов лицензий (.lic)
 │   └── public_key.pem                                # Публичный ключ проверки подписи лицензий

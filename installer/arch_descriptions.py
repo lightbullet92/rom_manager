@@ -14,6 +14,7 @@ IGNORE_NAMES = {
     ".DS_Store",
     "private_key.pem",
     "license.lic",
+    ".gitkeep",
 }
 
 NO_RECURSE_DIRS = {
