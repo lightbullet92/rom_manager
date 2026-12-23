@@ -1,11 +1,10 @@
-{% if user %}
-<nav>
-    <a href="/" class="{{ 'active' if active_page == 'drives' else '' }}">{{ t.nav_drives }}</a>
-    <a href="/images" class="{{ 'active' if active_page == 'images' else '' }}">{{ t.nav_images }}</a>
-    <a href="/storage" class="{{ 'active' if active_page == 'storage' else '' }}">{{ t.nav_storage }}</a>
-    <a href="/tasks" class="{{ 'active' if active_page == 'tasks' else '' }}">{{ t.nav_tasks }}</a>
-    {% if user.role == 'admin' %}
-    <a href="/settings" class="{{ 'active' if active_page == 'settings' else '' }}">{{ t.nav_settings }}</a>
+<nav class="main-nav">
+    <a href="/" class="nav-link {% if active_page == 'drives' %}active{% endif %}">{{ t.nav_drives }}</a>
+    <a href="/images" class="nav-link {% if active_page == 'images' %}active{% endif %}">{{ t.nav_images }}</a>
+    <a href="/storage" class="nav-link {% if active_page == 'storage' %}active{% endif %}">{{ t.nav_storage }}</a>
+    <a href="/tasks" class="nav-link {% if active_page == 'tasks' %}active{% endif %}">{{ t.nav_tasks }}</a>
+    {% if user and user.role == 'admin' %}
+    <a href="/settings" class="nav-link {% if active_page == 'settings' %}active{% endif %}">{{ t.nav_settings }}</a>
+    <a href="/system" class="nav-link {% if active_page == 'system' %}active{% endif %}">{{ t.nav_system }}</a>
     {% endif %}
 </nav>
-{% endif %}

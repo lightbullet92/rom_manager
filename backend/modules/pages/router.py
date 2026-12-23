@@ -46,6 +46,10 @@ async def page_tasks(request: Request):
 async def page_settings(request: Request):
     return render_page(request, "bundled/settings.html", {"active_page": "settings"})
 
+@router.get("/system", response_class=HTMLResponse, dependencies=[Depends(require_admin)])
+async def page_system(request: Request):
+    return render_page(request, "bundled/system.html", {"active_page": "system"})
+
 @router.get("/login", response_class=HTMLResponse)
 async def page_login(request: Request):
     if getattr(request.state, "user", None):

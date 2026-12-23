@@ -5,8 +5,8 @@ SCRIPTS_DIR = BASE_DIR / "frontend" / "scripts"
 STYLES_DIR = BASE_DIR / "frontend" / "styles"
 
 # Папки, которые собираются в единые бандлы dist/<name>.js и dist/<name>.css
-SCRIPT_BUNDLES = ("drives", "images", "storage", "tasks", "settings", "login")
-STYLE_BUNDLES = ("drives", "images", "storage", "tasks", "settings", "login", "modals", "markdown")
+SCRIPT_BUNDLES = ("drives", "images", "storage", "tasks", "settings", "login", "system")
+STYLE_BUNDLES = ("drives", "images", "storage", "tasks", "settings", "login", "system", "modals", "markdown")
 
 
 def _sort_bundle_files(files: list[Path], bundle_name: str, ext: str) -> list[Path]:

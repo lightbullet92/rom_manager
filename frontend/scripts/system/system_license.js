@@ -48,34 +48,6 @@ async function loadLicenseStatus() {
     } catch (_) {}
 }
 
-function applyLicenseUiRestrictions(data) {
-    const active = new Set(data?.is_licensed ? (data.features || []) : []);
-
-    // 1. Сетевой мост br0 (network_br0)
-    const netBtn = document.querySelector('button[onclick="saveNetworkBr0()"]');
-    if (netBtn) {
-        const allowNet = active.has('network_br0');
-        netBtn.disabled = !allowNet;
-        netBtn.title = allowNet ? '' : tr('sys_lic_locked_hint', 'Требуется лицензия (модуль network_br0)');
-    }
-
-    // 2. Active Directory / LDAP (ad_ldap)
-    const adCheck = document.getElementById('cfg-domain-enabled');
-    const ldapTestBtn = document.querySelector('button[onclick="testLdapConnection()"]');
-    if (adCheck) {
-        const allowAd = active.has('ad_ldap');
-        adCheck.disabled = !allowAd;
-        if (ldapTestBtn) ldapTestBtn.disabled = !allowAd;
-    }
-
-    // 3. Брендинг (branding)
-    const brandTitleBtn = document.querySelector('button[onclick="saveBrandingTitle()"]');
-    const brandLogoBtn = document.querySelector('button[onclick="uploadBrandingLogo()"]');
-    const allowBrand = active.has('branding');
-    if (brandTitleBtn) brandTitleBtn.disabled = !allowBrand;
-    if (brandLogoBtn) brandLogoBtn.disabled = !allowBrand;
-}
-
 function copyServerHwid() {
     const val = document.getElementById('sys-lic-hwid')?.textContent || '';
     if (!val || val === '—') return;
@@ -125,4 +97,3 @@ async function removeLicenseFile() {
         }
     } catch (_) {}
 }
-

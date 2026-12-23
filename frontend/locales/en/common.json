@@ -9,6 +9,7 @@
   "nav_storage": "Storage",
   "nav_tasks": "Task Queue",
   "nav_settings": "Settings",
+  "nav_system": "System & License",
   "btn_refresh": "Refresh",
   "btn_cancel": "Cancel",
   "btn_delete": "Delete",
@@ -19,5 +20,6 @@
   "col_actions": "Actions",
   "err_prefix": "Error",
   "err_net": "Network error",
-  "size_units": ["B", "KB", "MB", "GB", "TB"]
+  "size_units": ["B", "KB", "MB", "GB", "TB"],
+  "system_page_title": "Licensing, Updates & Branding"
 }

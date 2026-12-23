@@ -166,12 +166,13 @@ rom_manager/
 │   │       ├── tasks.json
 │   │       └── zz_uploads.json
 │   ├── pages/                                        # Jinja2 HTML templates
-│   │   ├── bundled/                                  # Main HTML pages (index, images, storage, tasks, settings, login)
+│   │   ├── bundled/                                  # Main HTML pages (index, images, storage, tasks, settings, system, login)
 │   │   │   ├── images.html
 │   │   │   ├── index.html
 │   │   │   ├── login.html
 │   │   │   ├── settings.html
 │   │   │   ├── storage.html
+│   │   │   ├── system.html
 │   │   │   └── tasks.html
 │   │   ├── parts/                                    # Reusable layout partials and modals
 │   │   │   ├── footer.html
@@ -185,7 +186,7 @@ rom_manager/
 │   │   │   ├── modal_storage_burn.html               # Explorer ISO burn modal
 │   │   │   ├── nav.html
 │   │   │   ├── page_markdown.html                    # Auto-loaded localized Markdown content block for HTML pages
-│   │   │   └── settings_system.html                  # Server metrics, br0 network, diagnostics, power, and update panel
+│   │   │   └── settings_system.html                  # Server metrics, br0 network, diagnostics, and power panel
 │   │   └── templates/                                # Base layout template (base.html)
 │   │       └── base.html
 │   ├── scripts/                                      # Shared scripts and page-grouped JS modules
@@ -207,10 +208,7 @@ rom_manager/
 │   │   │   ├── settings.js                           # Settings page entry point and initialization
 │   │   │   ├── settings_audit.js                     # Audit log loader and cleanup handlers
 │   │   │   ├── settings_auth.js                      # Auth settings manager and AD/LDAP connection tester
-│   │   │   ├── settings_branding.js                  # Application title and logo upload handlers
-│   │   │   ├── settings_license.js                   # Hardware ID viewer, license activation, and removal logic
 │   │   │   ├── settings_system.js                    # Resource monitoring, br0 bridge config, and power control logic
-│   │   │   ├── settings_update.js                    # Git and .tar.gz update check and installation handlers
 │   │   │   └── settings_users.js                     # Local users CRUD management logic
 │   │   ├── storage/                                  # Network explorer & shares JS modules
 │   │   │   ├── storage.js
@@ -226,6 +224,11 @@ rom_manager/
 │   │   │   ├── storage_selection.js                  # Multi-item selection and unified ISO builder logic
 │   │   │   ├── storage_table.js                      # Explorer file table and action buttons renderer
 │   │   │   └── storage_upload.js                     # Direct and Drag & Drop file upload logic
+│   │   ├── system/                                   # Licensing, software updates & branding page JS modules
+│   │   │   ├── system.js                             # System & license page entry point and initialization
+│   │   │   ├── system_branding.js                    # Application title and logo upload handlers
+│   │   │   ├── system_license.js                     # Hardware ID viewer, license activation, and removal logic
+│   │   │   └── system_update.js                      # Git and .tar.gz update check and installation handlers
 │   │   ├── tasks/                                    # Background task queue JS modules
 │   │   │   ├── tasks.js
 │   │   │   ├── tasks_actions.js
@@ -253,12 +256,13 @@ rom_manager/
 │       │   ├── settings_auth.css                     # Session and Active Directory settings styles
 │       │   ├── settings_base.css                     # Shared grid, forms, and tables styles for settings page
 │       │   ├── settings_system.css                   # System metrics and network bridge br0 panel styles
-│       │   ├── settings_update.css                   # Git and .tar.gz software update panel styles
-│       │   └── settings_users.css                    # Local user table styles
+│       │   └── settings_users.css                    # Local users management table styles
 │       ├── storage/                                  # Storage explorer & shares CSS modules
 │       │   ├── storage_browser.css                   # Explorer table and action buttons styles
 │       │   ├── storage_mounts.css                    # Network share cards styles
 │       │   └── storage_upload.css                    # Drag & Drop zone and upload progress bar styles
+│       ├── system/                                   # Licensing, software updates & branding page CSS modules
+│       │   └── system.css                            # License, update, and branding cards styles
 │       ├── tasks/                                    # Background task queue CSS modules
 │       │   └── tasks.css
 │       ├── base.css                                  # Theme CSS variables and base page layout

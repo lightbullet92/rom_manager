@@ -3,6 +3,4 @@ document.addEventListener('DOMContentLoaded', () => {
     loadLocalUsers();
     loadAuditLogs();
     loadSystemStatus();
-    checkAppUpdates(false);
-    loadLicenseStatus();
 });

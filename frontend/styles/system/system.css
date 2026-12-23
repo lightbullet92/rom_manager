@@ -1,16 +1,55 @@
-.sys-update-panel {
-    margin-top: 1.5rem;
+.system-card {
+    margin-bottom: 1.75rem;
+}
+
+.system-card .form-group label:not(.file-upload-btn) {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+}
+
+.system-card .form-control {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-size: 0.92rem;
 }
 
 .sys-update-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
     gap: 1.5rem;
+}
+
+.sys-maint-desc {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 1rem;
+}
+
+.sys-maint-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.sys-net-badge {
+    font-size: 0.78rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: 4px;
+    background-color: rgba(59, 130, 246, 0.15);
+    color: var(--accent);
+    font-family: monospace;
 }
 
 .sys-upd-changelog {
     display: none;
-    background-color: var(--card-bg);
+    background-color: var(--bg-color);
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 0.65rem 0.85rem;
@@ -53,7 +92,7 @@
 }
 
 .lic-hwid-code {
-    background-color: var(--card-bg);
+    background-color: var(--bg-color);
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 0.25rem 0.55rem;
@@ -93,6 +132,11 @@
 .lic-remove-wrap {
     display: none;
     margin-top: 0.75rem;
+}
+
+.btn-sm {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.8rem;
 }
 
 .btn-hidden {

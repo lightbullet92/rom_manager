@@ -1,0 +1,118 @@
+{% extends "templates/base.html" %}
+
+{% block content %}
+<link rel="stylesheet" href="/styles/dist/system.css">
+
+<div class="section-header section-header-lg">
+    <h2>{{ t.system_page_title }}</h2>
+</div>
+
+{% include "parts/page_markdown.html" %}
+
+<div class="card system-card">
+    <div class="section-header">
+        <h3>{{ t.sys_lic_title }}</h3>
+        <span class="sys-net-badge" id="sys-lic-badge">COMMUNITY</span>
+    </div>
+
+    <div class="sys-update-grid">
+        <div class="lic-info-box" id="sys-lic-details">
+            <div class="lic-hwid-row">
+                <span class="sys-metric-label">{{ t.sys_lic_hwid_label }}:</span>
+                <code class="lic-hwid-code" id="sys-lic-hwid">—</code>
+                <button type="button" class="btn-secondary btn-sm" onclick="copyServerHwid()">
+                    {{ t.btn_copy or 'Копировать' }}
+                </button>
+            </div>
+            <div id="sys-lic-meta" class="lic-meta-list"></div>
+        </div>
+
+        <div>
+            <p class="sys-maint-desc">{{ t.sys_lic_hint }}</p>
+            <div class="sys-tar-row">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="lic-file-input" accept=".lic,.json" hidden onchange="updateFileLabel(this, 'lic-file-name')">
+                    <label for="lic-file-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                    <span id="lic-file-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+                </div>
+                <button type="button" onclick="uploadLicenseFile()">{{ t.sys_lic_upload_btn }}</button>
+            </div>
+            <div id="lic-remove-wrap" class="lic-remove-wrap">
+                <button type="button" class="btn-danger btn-sm" onclick="removeLicenseFile()">
+                    {{ t.sys_lic_remove_btn }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card system-card">
+    <div class="section-header">
+        <h3>{{ t.sys_upd_title }}</h3>
+        <span class="sys-net-badge" id="sys-upd-version">v1.0.0</span>
+    </div>
+
+    <div class="sys-update-grid">
+        <div>
+            <p class="sys-maint-desc" id="sys-upd-git-info">{{ t.sys_upd_git_hint }}</p>
+            <div id="sys-upd-changelog" class="sys-upd-changelog"></div>
+            <div class="sys-maint-actions">
+                <button type="button" class="btn-secondary" id="btn-check-updates" onclick="checkAppUpdates(true)">
+                    {{ t.sys_upd_btn_check }}
+                </button>
+                <button type="button" id="btn-apply-git-update" class="btn-hidden" onclick="applyGitAppUpdate()">
+                    {{ t.sys_upd_btn_git }}
+                </button>
+            </div>
+        </div>
+
+        <div>
+            <p class="sys-maint-desc">{{ t.sys_upd_tar_hint }}</p>
+            <div class="sys-tar-row">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="upd-tar-input" accept=".tar.gz,.tgz" hidden onchange="updateFileLabel(this, 'upd-tar-name')">
+                    <label for="upd-tar-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                    <span id="upd-tar-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+                </div>
+                <button type="button" id="btn-upload-tar-update" onclick="uploadTarAppUpdate()">
+                    {{ t.sys_upd_btn_tar }}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card system-card">
+    <div class="section-header">
+        <h3>{{ t.sys_brand_title }}</h3>
+        <button type="button" class="btn-secondary btn-sm" onclick="resetBrandingDefaults()">
+            {{ t.sys_brand_reset_btn }}
+        </button>
+    </div>
+
+    <div class="sys-update-grid">
+        <div class="form-group">
+            <label for="brand-app-title">{{ t.sys_brand_name_label }}</label>
+            <div class="sys-tar-row">
+                <input type="text" id="brand-app-title" class="form-control" maxlength="64" value="{{ app_title }}">
+                <button type="button" onclick="saveBrandingTitle()">{{ t.btn_save or 'Сохранить' }}</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>{{ t.sys_brand_logo_label }}</label>
+            <div class="sys-tar-row">
+                <img id="brand-logo-preview" src="{{ logo_url }}" alt="Logo" class="brand-logo-preview">
+                <div class="file-upload-wrapper">
+                    <input type="file" id="brand-logo-input" accept=".png,.jpg,.jpeg,.webp,.svg" hidden onchange="updateFileLabel(this, 'brand-logo-name')">
+                    <label for="brand-logo-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                    <span id="brand-logo-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+                </div>
+                <button type="button" onclick="uploadBrandingLogo()">{{ t.sys_brand_upload_btn }}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/scripts/dist/system.js"></script>
+{% endblock %}

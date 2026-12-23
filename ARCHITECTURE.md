@@ -166,12 +166,13 @@ rom_manager/
 │   │       ├── tasks.json
 │   │       └── zz_uploads.json
 │   ├── pages/                                        # HTML-шаблоны Jinja2
-│   │   ├── bundled/                                  # Основные HTML-страницы (index, images, storage, tasks, settings, login)
+│   │   ├── bundled/                                  # Основные HTML-страницы (index, images, storage, tasks, settings, system, login)
 │   │   │   ├── images.html
 │   │   │   ├── index.html
 │   │   │   ├── login.html
 │   │   │   ├── settings.html
 │   │   │   ├── storage.html
+│   │   │   ├── system.html
 │   │   │   └── tasks.html
 │   │   ├── parts/                                    # Переиспользуемые компоненты и модальные окна
 │   │   │   ├── footer.html
@@ -185,7 +186,7 @@ rom_manager/
 │   │   │   ├── modal_storage_burn.html               # Модальное окно прожига ISO из проводника
 │   │   │   ├── nav.html
 │   │   │   ├── page_markdown.html                    # Блок автоподгрузки локализованного Markdown-описания страницы
-│   │   │   └── settings_system.html                  # Блок мониторинга сервера, сети br0, диагностики, питания и обновлений
+│   │   │   └── settings_system.html                  # Блок мониторинга сервера, сети br0, диагностики и питания
 │   │   └── templates/                                # Базовый макет base.html
 │   │       └── base.html
 │   ├── scripts/                                      # Общие скрипты и модульные подпапки страниц
@@ -207,10 +208,7 @@ rom_manager/
 │   │   │   ├── settings.js                           # Точка входа и инициализация страницы настроек
 │   │   │   ├── settings_audit.js                     # Загрузка и очистка журнала аудита
 │   │   │   ├── settings_auth.js                      # Управление настройками входа и проверка AD/LDAP
-│   │   │   ├── settings_branding.js                  # Управление названием приложения и загрузкой логотипа
-│   │   │   ├── settings_license.js                   # Отображение Hardware ID, активация и удаление лицензии (.lic)
 │   │   │   ├── settings_system.js                    # Мониторинг ресурсов, настройка br0 и управление питанием
-│   │   │   ├── settings_update.js                    # Логика проверки и установки обновлений (Git и .tar.gz)
 │   │   │   └── settings_users.js                     # CRUD-управление локальными пользователями
 │   │   ├── storage/                                  # Модули сетевого проводника и шар
 │   │   │   ├── storage.js
@@ -226,6 +224,11 @@ rom_manager/
 │   │   │   ├── storage_selection.js                  # Массовое выделение элементов и сборка единого ISO
 │   │   │   ├── storage_table.js                      # Рендер таблицы файлов и кнопок действий проводника
 │   │   │   └── storage_upload.js                     # Прямая и Drag & Drop загрузка файлов
+│   │   ├── system/                                   # Модули страницы лицензирования, обновлений и брендинга
+│   │   │   ├── system.js                             # Точка входа и инициализация страницы системы и лицензии
+│   │   │   ├── system_branding.js                    # Управление названием приложения и загрузкой логотипа
+│   │   │   ├── system_license.js                     # Отображение Hardware ID, активация и удаление лицензии (.lic)
+│   │   │   └── system_update.js                      # Логика проверки и установки обновлений (Git и .tar.gz)
 │   │   ├── tasks/                                    # Модули очереди фоновых задач
 │   │   │   ├── tasks.js
 │   │   │   ├── tasks_actions.js
@@ -253,12 +256,13 @@ rom_manager/
 │       │   ├── settings_auth.css                     # Стили настроек сессий и Active Directory
 │       │   ├── settings_base.css                     # Общая сетка, формы и таблицы панели настроек
 │       │   ├── settings_system.css                   # Стили панели системного мониторинга и сетевого моста br0
-│       │   ├── settings_update.css                   # Стили панели обновлений из Git и .tar.gz
 │       │   └── settings_users.css                    # Стили таблицы локальных пользователей
 │       ├── storage/                                  # Модули стилей хранилища
 │       │   ├── storage_browser.css                   # Стили таблицы проводника и кнопок действий
 │       │   ├── storage_mounts.css                    # Стили карточек сетевых шар
 │       │   └── storage_upload.css                    # Стили зоны Drag & Drop и прогресс-бара загрузки
+│       ├── system/                                   # Стили страницы лицензирования, обновлений и брендинга
+│       │   └── system.css                            # Оформление карточек лицензии, обновлений и брендинга
 │       ├── tasks/                                    # Стили очереди фоновых задач
 │       │   └── tasks.css
 │       ├── base.css                                  # Базовые переменные темы и макет страницы
