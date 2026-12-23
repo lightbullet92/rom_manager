@@ -17,6 +17,7 @@ rom_manager/
 │   │   ├── drive_manager.py                          # /dev/sr* scanner, ioctl media check, and tray control
 │   │   ├── drives_watcher.py                         # Background drive watcher with WebSocket broadcasts
 │   │   ├── i18n.py                                   # Internationalization and template rendering
+│   │   ├── license_manager.py                        # Вычисление Hardware ID, проверка подписи Ed25519 и прав модулей
 │   │   ├── middleware.py                             # Session verification and route protection middleware
 │   │   ├── task_locks.py                             # Device and resource lock registry (asyncio.Lock)
 │   │   ├── task_manager.py                           # Task queue manager and task orchestration facade
@@ -29,7 +30,8 @@ rom_manager/
 │   │   │   ├── __init__.py
 │   │   │   ├── router.py                             # Admin sub-routers aggregator
 │   │   │   ├── router_audit.py                       # Audit log viewer and cleanup endpoints
-│   │   │   ├── router_branding.py
+│   │   │   ├── router_branding.py                    # API настройки названия приложения и логотипа
+│   │   │   ├── router_license.py                     # API проверки, загрузки и удаления файла лицензии (.lic)
 │   │   │   ├── router_settings.py                    # Auth settings, session TTL, and AD/LDAP connection test
 │   │   │   ├── router_system.py                      # Server metrics, br0 network, diagnostics, and power API
 │   │   │   ├── router_update.py                      # Software update check and installation API (Git & .tar.gz)
@@ -143,6 +145,7 @@ rom_manager/
 │   ├── img/                                          # Logo.png asset (used for header and favicon)
 │   ├── mounts/                                       # Per-user network shares mount points (SMB/NFS)
 │   ├── tmp_iso_build/                                # Temporary staging directory for ISO and volume builds
+│   ├── license.lic
 │   └── mounted_shares.json                           # Active mounted shares runtime state
 ├── frontend/                                         # Client-side assets (HTML templates, CSS, JS, locales)
 │   ├── locales/                                      # Modular UI translations (ru/, en/)
@@ -206,7 +209,8 @@ rom_manager/
 │   │   │   ├── settings.js                           # Settings page entry point and initialization
 │   │   │   ├── settings_audit.js                     # Audit log loader and cleanup handlers
 │   │   │   ├── settings_auth.js                      # Auth settings manager and AD/LDAP connection tester
-│   │   │   ├── settings_branding.js
+│   │   │   ├── settings_branding.js                  # Application title and logo upload handlers
+│   │   │   ├── settings_license.js                   # Hardware ID viewer, license activation, and removal logic
 │   │   │   ├── settings_system.js                    # Resource monitoring, br0 bridge config, and power control logic
 │   │   │   ├── settings_update.js                    # Git and .tar.gz update check and installation handlers
 │   │   │   └── settings_users.js                     # Local users CRUD management logic
@@ -252,7 +256,7 @@ rom_manager/
 │       │   ├── settings_base.css                     # Shared grid, forms, and tables styles for settings page
 │       │   ├── settings_system.css                   # System metrics and network bridge br0 panel styles
 │       │   ├── settings_update.css                   # Git and .tar.gz software update panel styles
-│       │   └── settings_users.css
+│       │   └── settings_users.css                    # Local user table styles
 │       ├── storage/                                  # Storage explorer & shares CSS modules
 │       │   ├── storage_browser.css                   # Explorer table and action buttons styles
 │       │   ├── storage_mounts.css                    # Network share cards styles
@@ -279,6 +283,14 @@ rom_manager/
 │   ├── arch_descriptions.py                          # Modular descriptions JSON loader & merger for gen_arch.py
 │   ├── config_setup.py                               # Create/read settings.json, auth.json, proxy.json, database.json
 │   └── template_render.py                            # Render Nginx and systemd templates
+├── licensing/                                        # Ed25519 keypair generator and CLI license issuer (.lic)
+│   ├── issued/
+│   │   └── LIC-20261223-9B3380_Light_Bullet.lic
+│   ├── .gitkeep
+│   ├── generate_keys.py                              # Ed25519 keypair generator (private_key.pem & public_key.pem)
+│   ├── issue_license.py                              # CLI utility to issue signed license files (.lic)
+│   ├── private_key.pem
+│   └── public_key.pem                                # Public key for license signature verification
 ├── .gitignore                                        # Git ignore rules
 ├── ARCHITECTURE.en.md                                # Project architecture and file tree (EN)
 ├── ARCHITECTURE.md                                   # Project architecture and file tree (RU)

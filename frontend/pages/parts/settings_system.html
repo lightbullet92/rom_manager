@@ -97,6 +97,43 @@
 
     <div class="sys-panel sys-update-panel">
         <div class="sys-panel-head">
+            <h4>{{ t.sys_lic_title }}</h4>
+            <span class="sys-net-badge" id="sys-lic-badge">COMMUNITY</span>
+        </div>
+
+        <div class="sys-update-grid">
+            <div class="lic-info-box" id="sys-lic-details">
+                <div class="lic-hwid-row">
+                    <span class="sys-metric-label">{{ t.sys_lic_hwid_label }}:</span>
+                    <code class="lic-hwid-code" id="sys-lic-hwid">—</code>
+                    <button type="button" class="btn-secondary btn-settings-sm" onclick="copyServerHwid()">
+                        {{ t.btn_copy or 'Копировать' }}
+                    </button>
+                </div>
+                <div id="sys-lic-meta" class="lic-meta-list"></div>
+            </div>
+
+            <div>
+                <p class="sys-maint-desc">{{ t.sys_lic_hint }}</p>
+                <div class="sys-tar-row">
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="lic-file-input" accept=".lic,.json" hidden onchange="updateFileLabel(this, 'lic-file-name')">
+                        <label for="lic-file-input" class="file-upload-btn">{{ t.btn_choose_file }}</label>
+                        <span id="lic-file-name" class="file-upload-text">{{ t.file_not_chosen }}</span>
+                    </div>
+                    <button type="button" onclick="uploadLicenseFile()">{{ t.sys_lic_upload_btn }}</button>
+                </div>
+                <div id="lic-remove-wrap" class="lic-remove-wrap">
+                    <button type="button" class="btn-danger btn-settings-sm" onclick="removeLicenseFile()">
+                        {{ t.sys_lic_remove_btn }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sys-panel sys-update-panel">
+        <div class="sys-panel-head">
             <h4>{{ t.sys_upd_title }}</h4>
             <span class="sys-net-badge" id="sys-upd-version">v1.0.0</span>
         </div>

@@ -33,6 +33,8 @@
   "frontend/scripts/settings/settings_system.js": "Мониторинг ресурсов, настройка br0 и управление питанием",
   "frontend/scripts/settings/settings_update.js": "Логика проверки и установки обновлений (Git и .tar.gz)",
   "frontend/scripts/settings/settings_users.js": "CRUD-управление локальными пользователями",
+  "frontend/scripts/settings/settings_branding.js": "Управление названием приложения и загрузкой логотипа",
+  "frontend/scripts/settings/settings_license.js": "Отображение Hardware ID, активация и удаление лицензии (.lic)",
   "frontend/scripts/storage": "Модули сетевого проводника и шар",
   "frontend/scripts/storage/storage_archive.js": "Логика модального окна архивации и распаковки",
   "frontend/scripts/storage/storage_browser.js": "Навигация по директориям и состояние проводника",

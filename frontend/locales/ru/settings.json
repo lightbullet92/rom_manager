@@ -75,5 +75,19 @@
   "sys_brand_reset_btn": "Сбросить по умолчанию",
   "sys_brand_empty_title": "Введите название приложения",
   "sys_brand_choose_logo": "Выберите файл логотипа (PNG, SVG, JPG, WEBP)",
-  "sys_brand_confirm_reset": "Сбросить название и логотип на значения по умолчанию?"
+  "sys_brand_confirm_reset": "Сбросить название и логотип на значения по умолчанию?",
+  "sys_lic_title": "Лицензия и активация модулей",
+  "sys_lic_hwid_label": "Hardware ID сервера",
+  "sys_lic_hint": "Загрузите подписанный файл лицензии (.lic) для активации корпоративных функций.",
+  "sys_lic_upload_btn": "Активировать",
+  "sys_lic_remove_btn": "Удалить лицензию",
+  "sys_lic_perpetual": "Бессрочная",
+  "sys_lic_org": "Организация",
+  "sys_lic_expires": "Срок действия",
+  "sys_lic_features": "Активные модули",
+  "sys_lic_free_desc": "Активна базовая редакция. Для разблокировки AD/LDAP, настройки сети br0, SMB/NFS и брендинга загрузите файл лицензии.",
+  "sys_lic_hwid_copied": "Hardware ID скопирован в буфер обмена",
+  "sys_lic_choose_file": "Выберите файл лицензии (.lic)",
+  "sys_lic_activated": "Лицензия успешно активирована!",
+  "sys_lic_confirm_remove": "Удалить файл лицензии и вернуться в редакцию Community?"
 }

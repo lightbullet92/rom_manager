@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 
 from backend.core.audit import record_audit
 from backend.core.config import IMG_DIR, SETTINGS_DIR
+from backend.core.license_manager import require_feature
 from backend.modules.admin.schemas import BrandingUpdate
 from backend.modules.auth.dependencies import require_admin
 
@@ -38,6 +39,7 @@ async def get_branding_settings():
 
 @router.post("/system/branding/title")
 async def update_branding_title(payload: BrandingUpdate, request: Request):
+    require_feature("branding")
     clean_title = payload.app_title.strip()
     if not clean_title:
         raise HTTPException(status_code=400, detail="Название приложения не может быть пустым")
@@ -51,6 +53,7 @@ async def update_branding_title(payload: BrandingUpdate, request: Request):
 
 @router.post("/system/branding/logo")
 async def upload_branding_logo(request: Request, file: UploadFile = File(...)):
+    require_feature("branding")
     if not file.filename:
         raise HTTPException(status_code=400, detail="Файл логотипа не выбран")
 
@@ -62,7 +65,6 @@ async def upload_branding_logo(request: Request, file: UploadFile = File(...)):
     target_logo = IMG_DIR / "Logo.png"
     backup_logo = IMG_DIR / "Logo.default.png"
 
-    # Сохраняем исходный логотип при первой замене для возможности сброса
     if target_logo.exists() and not backup_logo.exists():
         shutil.copy2(target_logo, backup_logo)
 

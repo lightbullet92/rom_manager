@@ -17,6 +17,7 @@
   "backend/core/task_manager.py": "Менеджер очереди задач и фасад управления задачами",
   "backend/core/task_queue.py": "Реэкспорт TaskItem и экземпляра task_manager",
   "backend/core/ws_manager.py": "Менеджер активных WebSocket-соединений",
+  "backend/core/license_manager.py": "Hardware ID calculator, Ed25519 signature verifier & feature gates",
 
   "backend/modules/admin": "Панель администрирования (/api/admin)",
   "backend/modules/admin/router.py": "Агрегатор подроутеров админки",
@@ -29,6 +30,8 @@
   "backend/modules/admin/system_network.py": "Чтение, валидация и запись конфигурации моста br0",
   "backend/modules/admin/system_updater.py": "Логика обновления из Git-репозитория и пакетов .tar.gz",
   "backend/modules/admin/schemas.py": "Pydantic-модели запросов",
+  "backend/modules/admin/router_branding.py": "Application title and logo customization API",
+  "backend/modules/admin/router_license.py": "License file (.lic) status, upload, and removal API",
 
   "backend/modules/auth": "Гибридная аутентификация (/api/auth)",
   "backend/modules/auth/auth_config.py": "Чтение и сохранение backend/settings/auth.json",

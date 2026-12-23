@@ -35,3 +35,8 @@ frontend/styles/dist/
 *.log
 *.bak
 *.zip
+
+# Лицензирование: приватный ключ и выпущенные клиентские лицензии
+licensing/private_key.pem
+licensing/issued/
+data/license.lic

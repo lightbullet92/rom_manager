@@ -17,6 +17,7 @@
   "backend/core/task_manager.py": "Task queue manager and task orchestration facade",
   "backend/core/task_queue.py": "TaskItem and task_manager singleton re-export",
   "backend/core/ws_manager.py": "Active WebSocket connections manager",
+  "backend/core/license_manager.py": "Вычисление Hardware ID, проверка подписи Ed25519 и прав модулей",
 
   "backend/modules/admin": "Administration panel API (/api/admin)",
   "backend/modules/admin/router.py": "Admin sub-routers aggregator",
@@ -29,6 +30,8 @@
   "backend/modules/admin/system_network.py": "Bridge br0 configuration parser, validator, and writer",
   "backend/modules/admin/system_updater.py": "Git repository and .tar.gz release updater logic",
   "backend/modules/admin/schemas.py": "Pydantic request schemas",
+  "backend/modules/admin/router_branding.py": "API настройки названия приложения и логотипа",
+  "backend/modules/admin/router_license.py": "API проверки, загрузки и удаления файла лицензии (.lic)",
 
   "backend/modules/auth": "Hybrid authentication API (/api/auth)",
   "backend/modules/auth/auth_config.py": "Read/write backend/settings/auth.json",
@@ -90,4 +93,5 @@
   "backend/templates": "Service configuration templates for init.py",
   "backend/main.py": "FastAPI entry point and application assembly",
   "backend/requirements.txt": "Python dependencies"
+
 }

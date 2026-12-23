@@ -17,6 +17,7 @@ rom_manager/
 │   │   ├── drive_manager.py                          # Опрос /dev/sr*, ioctl-проверка носителя и управление лотком
 │   │   ├── drives_watcher.py                         # Фоновый мониторинг дисков с рассылкой по WebSocket
 │   │   ├── i18n.py                                   # Мультиязычность и рендеринг шаблонов
+│   │   ├── license_manager.py                        # Hardware ID calculator, Ed25519 signature verifier & feature gates
 │   │   ├── middleware.py                             # Middleware проверки сессии и защиты маршрутов
 │   │   ├── task_locks.py                             # Реестр блокировок устройств и ресурсов (asyncio.Lock)
 │   │   ├── task_manager.py                           # Менеджер очереди задач и фасад управления задачами
@@ -29,7 +30,8 @@ rom_manager/
 │   │   │   ├── __init__.py
 │   │   │   ├── router.py                             # Агрегатор подроутеров админки
 │   │   │   ├── router_audit.py                       # Просмотр и очистка журнала аудита
-│   │   │   ├── router_branding.py
+│   │   │   ├── router_branding.py                    # Application title and logo customization API
+│   │   │   ├── router_license.py                     # License file (.lic) status, upload, and removal API
 │   │   │   ├── router_settings.py                    # Настройки входа, сессий и тест AD/LDAP
 │   │   │   ├── router_system.py                      # API мониторинга сервера, сети br0, диагностики и питания
 │   │   │   ├── router_update.py                      # API проверки и установки обновлений (Git и .tar.gz)
@@ -143,6 +145,7 @@ rom_manager/
 │   ├── img/                                          # Логотип Logo.png (используется для шапки и favicon)
 │   ├── mounts/                                       # Персональные точки монтирования сетевых папок (SMB/NFS)
 │   ├── tmp_iso_build/                                # Временная директория для сборки ISO и томов
+│   ├── license.lic
 │   └── mounted_shares.json                           # Актуальное состояние примонтированных шар
 ├── frontend/                                         # Клиентская часть (HTML-шаблоны, CSS, JS, локализации)
 │   ├── locales/                                      # Модульные переводы интерфейса (ru/, en/)
@@ -206,7 +209,8 @@ rom_manager/
 │   │   │   ├── settings.js                           # Точка входа и инициализация страницы настроек
 │   │   │   ├── settings_audit.js                     # Загрузка и очистка журнала аудита
 │   │   │   ├── settings_auth.js                      # Управление настройками входа и проверка AD/LDAP
-│   │   │   ├── settings_branding.js
+│   │   │   ├── settings_branding.js                  # Управление названием приложения и загрузкой логотипа
+│   │   │   ├── settings_license.js                   # Отображение Hardware ID, активация и удаление лицензии (.lic)
 │   │   │   ├── settings_system.js                    # Мониторинг ресурсов, настройка br0 и управление питанием
 │   │   │   ├── settings_update.js                    # Логика проверки и установки обновлений (Git и .tar.gz)
 │   │   │   └── settings_users.js                     # CRUD-управление локальными пользователями
@@ -279,6 +283,14 @@ rom_manager/
 │   ├── arch_descriptions.py                          # Загрузчик и объединитель словарей описаний для gen_arch.py
 │   ├── config_setup.py                               # Создание/чтение settings.json, auth.json, proxy.json, database.json
 │   └── template_render.py                            # Подстановка переменных в шаблоны Nginx и systemd
+├── licensing/                                        # Генератор ключей Ed25519 и CLI-выпуск лицензий (.lic)
+│   ├── issued/
+│   │   └── LIC-20261223-9B3380_Light_Bullet.lic
+│   ├── .gitkeep
+│   ├── generate_keys.py                              # Генератор пары ключей Ed25519 (private_key.pem и public_key.pem)
+│   ├── issue_license.py                              # CLI-утилита выпуска подписанных файлов лицензий (.lic)
+│   ├── private_key.pem
+│   └── public_key.pem                                # Публичный ключ проверки подписи лицензий
 ├── .gitignore                                        # Исключения для Git
 ├── ARCHITECTURE.en.md                                # Архитектура и дерево файлов проекта (EN)
 ├── ARCHITECTURE.md                                   # Архитектура и дерево файлов проекта (RU)

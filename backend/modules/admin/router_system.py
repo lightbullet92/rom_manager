@@ -9,6 +9,7 @@ from fastapi.responses import StreamingResponse
 
 from backend.core.audit import record_audit
 from backend.core.config import SETTINGS_DIR, TEMP_BUILD_DIR
+from backend.core.license_manager import require_feature
 from backend.core.task_queue import task_manager
 from backend.modules.admin.schemas import NetworkBr0Update
 from backend.modules.admin.system_metrics import collect_system_status
@@ -48,6 +49,7 @@ async def update_network_br0(
     request: Request,
     background_tasks: BackgroundTasks,
 ):
+    require_feature("network_br0")
     try:
         content = build_br0_file_content(
             mode=payload.mode,

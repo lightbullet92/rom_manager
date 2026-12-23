@@ -62,3 +62,11 @@ def delete_local_user(user_id: int) -> bool:
         cur = conn.execute("DELETE FROM users WHERE id = ?", (user_id,))
         conn.commit()
         return cur.rowcount > 0
+
+def get_user_by_username(username: str) -> Optional[dict]:
+    with get_db_connection() as conn:
+        row = conn.execute(
+            "SELECT id, username, password_hash, role, is_active, created_at FROM users WHERE username = ?",
+            (username,),
+        ).fetchone()
+        return dict(row) if row else None

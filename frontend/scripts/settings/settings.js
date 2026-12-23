@@ -4,4 +4,5 @@ document.addEventListener('DOMContentLoaded', () => {
     loadAuditLogs();
     loadSystemStatus();
     checkAppUpdates(false);
+    loadLicenseStatus();
 });

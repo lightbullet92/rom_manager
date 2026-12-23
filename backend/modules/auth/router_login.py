@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 
 from backend.core.audit import record_audit
 from backend.core.database import get_local_user
+from backend.core.license_manager import require_feature
 from backend.modules.auth.auth_ldap import authenticate_domain_user
 from backend.modules.auth.auth_session import build_auth_response
 from backend.modules.auth.auth_tokens import verify_password
@@ -18,6 +19,7 @@ async def login(payload: LoginRequest, request: Request):
         raise HTTPException(status_code=400, detail="Введите логин и пароль")
 
     if payload.auth_type == "domain":
+        require_feature("ad_ldap")
         ok, domain_role, err = await authenticate_domain_user(username, payload.password)
         if not ok:
             record_audit(

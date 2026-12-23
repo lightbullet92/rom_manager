@@ -111,3 +111,5 @@ async def test_ldap_connection(domain_cfg: Dict[str, Any]) -> tuple[bool, str]:
             return False, f"Ошибка подключения: {e}"
 
     return await asyncio.to_thread(_ping_sync)
+
+authenticate_ldap_user = authenticate_domain_user

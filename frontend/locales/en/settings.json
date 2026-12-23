@@ -75,5 +75,19 @@
   "sys_brand_reset_btn": "Reset to Defaults",
   "sys_brand_empty_title": "Enter application title",
   "sys_brand_choose_logo": "Select a logo file (PNG, SVG, JPG, WEBP)",
-  "sys_brand_confirm_reset": "Reset application title and logo to defaults?"
+  "sys_brand_confirm_reset": "Reset application title and logo to defaults?",
+  "sys_lic_title": "License & Feature Activation",
+  "sys_lic_hwid_label": "Server Hardware ID",
+  "sys_lic_hint": "Upload a signed license file (.lic) to unlock enterprise features.",
+  "sys_lic_upload_btn": "Activate",
+  "sys_lic_remove_btn": "Remove License",
+  "sys_lic_perpetual": "Perpetual",
+  "sys_lic_org": "Organization",
+  "sys_lic_expires": "Expires",
+  "sys_lic_features": "Unlocked Features",
+  "sys_lic_free_desc": "Community edition is active. Upload a license file to unlock AD/LDAP, br0 network config, SMB/NFS shares, and custom branding.",
+  "sys_lic_hwid_copied": "Hardware ID copied to clipboard",
+  "sys_lic_choose_file": "Select a license file (.lic)",
+  "sys_lic_activated": "License activated successfully!",
+  "sys_lic_confirm_remove": "Remove license file and revert to Community edition?"
 }

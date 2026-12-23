@@ -1,5 +1,6 @@
 import re
 
+from backend.core.license_manager import has_feature
 from backend.modules.storage.mount_os import is_path_mounted, run_mount, run_umount
 from backend.modules.storage.mount_queries import build_mount_point
 from backend.modules.storage.mount_store import (
@@ -100,6 +101,8 @@ async def execute_unmount_share(owner: str, name: str, remove_config: bool = Fal
     return True, ""
 
 async def execute_mount_all_auto() -> None:
+    if not has_feature("smb_nfs"):
+        return
     saved = load_saved_mounts()
     for cfg in saved.values():
         if cfg.get("auto_mount", True):

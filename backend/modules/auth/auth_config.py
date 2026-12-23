@@ -25,3 +25,5 @@ def save_auth_config(new_cfg: Dict[str, Any]) -> None:
     AUTH_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(AUTH_CONFIG_PATH, "w", encoding="utf-8") as f:
         json.dump(current, f, ensure_ascii=False, indent=2)
+
+get_auth_config = load_auth_config
