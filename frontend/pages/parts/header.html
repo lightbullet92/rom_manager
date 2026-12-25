@@ -6,6 +6,8 @@
     <div class="header-right">
         {% include "parts/nav.html" %}
 
+        <button type="button" id="theme-toggle-btn" class="btn-secondary theme-toggle-btn" onclick="toggleUiTheme()" title="Сменить тему">☀️</button>
+
         <div class="lang-switcher">
             <a href="?lang=ru" class="{{ 'active' if lang == 'ru' else '' }}">RU</a>
             <span class="lang-sep">|</span>

@@ -2,53 +2,47 @@
 
 {% block content %}
 <link rel="stylesheet" href="/styles/dist/modals.css">
+<link rel="stylesheet" href="/styles/dist/drives.css">
 <link rel="stylesheet" href="/styles/dist/markdown.css">
 <link rel="stylesheet" href="/styles/dist/drives.css">
 
 <div class="section-header section-header-lg">
-    <h2>{{ t.nav_drives }}</h2>
-    <button onclick="loadDrives()">{{ t.btn_refresh }}</button>
+    <h2>{{ t.drives_title }}</h2>
+    <button class="btn-secondary" onclick="loadDrives()">{{ t.btn_refresh }}</button>
 </div>
 
 {% include "parts/page_markdown.html" %}
 
-<div class="grid" id="drives-container"></div>
+<div id="drives-container" class="grid"></div>
 
-{% if instructions_html %}
-<details class="card instructions-card">
-    <summary class="instructions-summary">
-        <span>{{ t.drives_instructions_title }}</span>
-        <span class="instructions-toggle-hint">{{ t.drives_instructions_hint }}</span>
-    </summary>
-    <div class="markdown-body instructions-content">
-        {{ instructions_html | safe }}
-    </div>
-</details>
-{% endif %}
+<div class="docs-spoilers-wrap">
+    {% if instructions_html %}
+    <details class="card doc-spoiler-card">
+        <summary class="doc-spoiler-summary">{{ t.doc_instructions_title or 'Руководство пользователя (INSTRUCTIONS)' }}</summary>
+        <div class="markdown-body doc-spoiler-body">
+            {{ instructions_html | safe }}
+        </div>
+    </details>
+    {% endif %}
 
-{% if readme_html %}
-<details class="card readme-card">
-    <summary class="instructions-summary">
-        <span>{{ t.drives_readme_title }}</span>
-        <span class="instructions-toggle-hint">{{ t.drives_instructions_hint }}</span>
-    </summary>
-    <div class="markdown-body instructions-content">
-        {{ readme_html | safe }}
-    </div>
-</details>
-{% endif %}
+    {% if readme_html %}
+    <details class="card doc-spoiler-card">
+        <summary class="doc-spoiler-summary">{{ t.doc_readme_title or 'Развёртывание и обслуживание (README)' }}</summary>
+        <div class="markdown-body doc-spoiler-body">
+            {{ readme_html | safe }}
+        </div>
+    </details>
+    {% endif %}
 
-{% if arch_html %}
-<details class="card readme-card">
-    <summary class="instructions-summary">
-        <span>{{ t.drives_arch_title }}</span>
-        <span class="instructions-toggle-hint">{{ t.drives_instructions_hint }}</span>
-    </summary>
-    <div class="markdown-body instructions-content">
-        {{ arch_html | safe }}
-    </div>
-</details>
-{% endif %}
+    {% if architecture_html %}
+    <details class="card doc-spoiler-card">
+        <summary class="doc-spoiler-summary">{{ t.doc_arch_title or 'Архитектура проекта (ARCHITECTURE)' }}</summary>
+        <div class="markdown-body doc-spoiler-body">
+            {{ architecture_html | safe }}
+        </div>
+    </details>
+    {% endif %}
+</div>
 
 {% include "parts/modal_burn.html" %}
 {% include "parts/modal_erase.html" %}

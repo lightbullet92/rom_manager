@@ -1,9 +1,10 @@
 ## ROM Manager User Manual
 
-### 1. Login & Registration
+### 1. Login, Registration & Appearance
 * Open the server web URL in your browser (e.g., `http://deb-rom/`).
 * On initial deployment, open the **"Register (local)"** tab and create an account — the first registered user automatically receives **administrator** privileges.
 * If domain authentication is enabled by an administrator, select **"Domain (Active Directory)"** and sign in with your corporate credentials.
+* Use the header controls on the right to switch between **light and dark UI themes** (☀️ / 🌙) and interface language (**RU / EN**).
 
 ### 2. Optical Drive Control ("Drives" tab)
 The main dashboard displays all physical optical drives attached to the server (`/dev/sr0`, `/dev/sr1`, etc.) and inserted media status:
@@ -20,7 +21,7 @@ The main dashboard displays all physical optical drives attached to the server (
 * **Available Images List:** download stored ISO images to your computer or delete unneeded ones.
 
 ### 4. Network Shares & Explorer ("Storage" tab)
-* **Connect Network Shares:** click **"+ Connect Share"**, enter a folder alias, protocol (`SMB` or `NFS`), network path (e.g., `//192.168.1.10/archive`), and credentials.
+* **Connect Network Shares:** click **"+ Connect Share"**, enter a folder alias, protocol (`SMB` or `NFS`), network path (e.g., `//192.168.1.10/archive`), and credentials *(requires an active license)*.
 * **Explorer Actions:**
     * Navigate across your local ISO library (`data/files/<username>/`) and mounted network shares (`data/mounts/<username>/`).
     * Upload files via Drag & Drop, create folders, rename, and delete items.
@@ -34,13 +35,20 @@ The main dashboard displays all physical optical drives attached to the server (
 * Each physical drive is protected by an exclusive lock, preventing two users from writing to the same drive simultaneously.
 * Any active task can be aborted using the **"Cancel"** button.
 
-### 6. Administration, Network & Maintenance ("Settings" tab)
+### 6. Administration & Network ("Settings" tab)
 Available to users with the `admin` role:
 
 * **Authentication & Active Directory:** enable/disable local self-registration, set session lifetime, configure domain controller settings (`LDAP URL`, `Base DN`, admin group), and test AD connectivity.
 * **Local Users:** create, block, reset passwords, toggle roles (`admin` / `user`), and delete local accounts.
 * **Audit Log:** inspect and clear the history of user actions with timestamps, targets, and client IP addresses.
-* **System Monitoring, Network & Maintenance:**
+* **System, Network & Maintenance:**
     * View real-time server uptime, CPU load average, RAM usage, and available storage space.
     * Configure the **`br0`** network bridge (**DHCP** or **Static IP**, subnet mask, gateway, DNS) with automatic backup to `/etc/network/interfaces.d/br0.bak`.
     * Clean temporary build cache (`data/tmp_iso_build/`), download a diagnostics `.zip` bundle with service logs, and control server power (restart service, reboot, shut down).
+
+### 7. Licensing, Updates & Branding ("System & License" tab)
+Available to users with the `admin` role:
+
+* **License & Feature Activation:** view the server's unique `Hardware ID` and upload a signed license file (`.lic`) to unlock enterprise modules (`ad_ldap`, `network_br0`, `smb_nfs`, `branding`).
+* **Software Update:** check for and install updates from the connected Git repository or perform offline updates using a `.tar.gz` release archive.
+* **Branding & Appearance:** customize the application title in the header and browser tab, upload an organization logo, or reset branding to defaults.

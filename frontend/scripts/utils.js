@@ -39,3 +39,23 @@ function updateFileLabel(input, labelId, isMultiple = false) {
         span.textContent = input.files[0].name;
     }
 }
+
+function applyUiTheme(theme) {
+    const target = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', target);
+    localStorage.setItem('rom_theme', target);
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) {
+        btn.textContent = target === 'light' ? '🌙' : '☀️';
+    }
+}
+
+function toggleUiTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyUiTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('rom_theme') || 'dark';
+    applyUiTheme(saved);
+});

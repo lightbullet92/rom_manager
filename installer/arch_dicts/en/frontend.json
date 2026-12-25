@@ -80,5 +80,6 @@
   "frontend/styles/storage/storage_upload.css": "Drag & Drop zone and upload progress bar styles",
   "frontend/styles/system": "Licensing, software updates & branding page CSS modules",
   "frontend/styles/system/system.css": "License, update, and branding cards styles",
-  "frontend/styles/tasks": "Background task queue CSS modules"
+  "frontend/styles/tasks": "Background task queue CSS modules",
+  "frontend/styles/theme.css": "Color variables for light and dark UI themes"
 }

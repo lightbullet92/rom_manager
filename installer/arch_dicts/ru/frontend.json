@@ -80,5 +80,6 @@
   "frontend/styles/storage/storage_upload.css": "Стили зоны Drag & Drop и прогресс-бара загрузки",
   "frontend/styles/system": "Стили страницы лицензирования, обновлений и брендинга",
   "frontend/styles/system/system.css": "Оформление карточек лицензии, обновлений и брендинга",
-  "frontend/styles/tasks": "Стили очереди фоновых задач"
+  "frontend/styles/tasks": "Стили очереди фоновых задач",
+  "frontend/styles/theme.css": "Цветовые переменные светлой и тёмной тем интерфейса"
 }

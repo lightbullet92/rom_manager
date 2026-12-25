@@ -37,7 +37,7 @@
 .sys-bar-track {
     width: 100%;
     height: 6px;
-    background-color: #262a30;
+    background-color: var(--track-bg);
     border-radius: 4px;
     overflow: hidden;
     margin: 0.25rem 0;
@@ -111,18 +111,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem 1rem;
+    padding: 0.52rem 1.05rem;
     border-radius: 6px;
-    background-color: #374151;
-    color: var(--text-main);
+    background-color: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid var(--border);
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 500;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 .btn-link-secondary:hover {
-    background-color: #4b5563;
+    background-color: var(--btn-sec-hover);
+    color: var(--btn-sec-text);
     text-decoration: none;
 }
 

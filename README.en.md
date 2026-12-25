@@ -16,10 +16,11 @@
 * **Network Explorer & Multi-User Isolation:**
     * Mount and auto-mount `SMB/CIFS` and `NFS` network shares.
     * Per-user isolated workspace (`data/files/<user>/` and `data/mounts/<user>/`).
-* **Hybrid Authentication & Administration:**
+* **Hybrid Authentication, Licensing & Administration:**
     * Local user database (`SQLite` + `bcrypt`) and **Active Directory / LDAP** integration with admin group mapping.
-    * User action audit log.
-    * Web system monitoring dashboard (`Uptime`, `CPU`, `RAM`, `Disk`), `br0` network bridge configuration (`DHCP` / `Static IP`), build cache cleanup, `.zip` diagnostics bundle export, and server power control.
+    * User action audit log, light/dark UI theme switcher, multi-language support (`RU` / `EN`), and custom per-page Markdown content blocks (`data/content/pages/`).
+    * System resource monitoring dashboard (`Uptime`, `CPU`, `RAM`, `Disk`), `br0` network bridge configuration (`DHCP` / `Static IP`), `.zip` diagnostics bundle export, and server power control.
+    * Cryptographic feature licensing (`Ed25519` + `Hardware ID` binding), online Git updates, offline `.tar.gz` release updates, and custom branding (logo and application title).
 
 ## System Dependencies & Networking (Debian / Ubuntu)
 
@@ -78,7 +79,7 @@ chmod 0440 /etc/sudoers.d/rom_manager
 ./fix_perms.sh -r
 ```
 
-## Maintenance, Build & Testing
+## Maintenance, Testing & Appliance Packaging
 
 * **Build frontend bundles, regenerate `ARCHITECTURE.en.md` & update permissions:**
 
@@ -97,6 +98,15 @@ chmod 0440 /etc/sudoers.d/rom_manager
 
 ```bash
 .venv/bin/python smoke_test.py
+```
+
+* **License issuance & appliance packaging (`licensing/`):**
+
+```bash
+.venv/bin/python licensing/generate_keys.py           # generate Ed25519 keypair (once)
+.venv/bin/python licensing/issue_license.py --help    # issue signed customer license (.lic)
+./licensing/export_appliance.sh                       # build clean commercial package without private keys
+./licensing/export_appliance.sh --open                # build unrestricted open package
 ```
 
 For the full project file tree and module descriptions, see [ARCHITECTURE.en.md](ARCHITECTURE.en.md).

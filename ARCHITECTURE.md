@@ -269,7 +269,8 @@ rom_manager/
 │       ├── components.css
 │       ├── footer.css
 │       ├── header.css
-│       └── nav.css
+│       ├── nav.css
+│       └── theme.css                                 # Цветовые переменные светлой и тёмной тем интерфейса
 ├── installer/                                        # Модули инициализации, генерации конфигов и документации
 │   ├── arch_dicts/                                   # Модульные JSON-словари описаний по языкам (ru/, en/)
 │   │   ├── en/

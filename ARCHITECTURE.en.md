@@ -269,7 +269,8 @@ rom_manager/
 │       ├── components.css
 │       ├── footer.css
 │       ├── header.css
-│       └── nav.css
+│       ├── nav.css
+│       └── theme.css                                 # Color variables for light and dark UI themes
 ├── installer/                                        # Initialization, config generation, and documentation modules
 │   ├── arch_dicts/                                   # Modular description JSON dictionaries by language (ru/, en/)
 │   │   ├── en/

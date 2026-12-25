@@ -8,11 +8,11 @@ from backend.modules.auth.dependencies import require_admin
 
 router = APIRouter(tags=["Web Pages"])
 
-def _load_instructions_html(lang: str) -> str:
-    filename = "INSTRUCTIONS.en.md" if lang == "en" else "INSTRUCTIONS.md"
+def _load_doc_html(base_name: str, lang: str) -> str:
+    filename = f"{base_name}.en.md" if lang == "en" else f"{base_name}.md"
     md_path = BASE_DIR / filename
     if not md_path.exists():
-        md_path = BASE_DIR / "INSTRUCTIONS.md"
+        md_path = BASE_DIR / f"{base_name}.md"
     if not md_path.exists():
         return ""
     raw = md_path.read_text(encoding="utf-8")
@@ -26,7 +26,9 @@ async def page_drives(request: Request):
         "bundled/index.html",
         {
             "active_page": "drives",
-            "instructions_html": _load_instructions_html(lang),
+            "instructions_html": _load_doc_html("INSTRUCTIONS", lang),
+            "readme_html": _load_doc_html("README", lang),
+            "architecture_html": _load_doc_html("ARCHITECTURE", lang),
         },
     )
 
