@@ -15,3 +15,30 @@ nav a:hover,
 nav a.active {
     color: var(--accent);
 }
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 0.42rem 0.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--text-main);
+    background-color: var(--hover-tint);
+}
+
+.nav-link.active {
+    color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.14);
+}

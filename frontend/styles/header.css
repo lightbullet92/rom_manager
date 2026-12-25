@@ -1,12 +1,53 @@
+/* Шапка и навигация */
 header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 0.75rem 1.75rem;
+    padding: 0.75rem 0;
     background-color: var(--card-bg);
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.section-header-lg {
+    margin-bottom: 1.75rem;
+}
+
+header .container,
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.brand-wrap,
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.brand-wrap h1,
+.header-brand h1,
+header h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
 }
 
 .brand-logo {
@@ -16,6 +57,7 @@ header {
     text-decoration: none;
     color: var(--text-main);
     flex-shrink: 0;
+    padding-left: 0.75rem;
 }
 
 .header-logo {
@@ -31,6 +73,28 @@ header {
     color: var(--text-main);
     margin: 0;
 }
+
+.header-controls,
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+}
+
+.header-controls a,
+.lang-switch a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.header-controls a.active,
+.lang-switch a.active {
+    color: var(--accent);
+}
+
 
 .header-right {
     display: flex;
@@ -101,4 +165,28 @@ header {
 
 .btn-logout:hover {
     background-color: var(--btn-sec-hover);
+}
+
+/* Бейдж типа аккаунта ("Домен" / "Локальный") и кнопка "Выход" в шапке */
+header span[class*="badge"],
+header span[class*="type"],
+header span[class*="role"],
+header .user-panel span:last-of-type {
+    background-color: var(--badge-neutral-bg) !important;
+    color: var(--badge-neutral-text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+header button.logout-btn,
+header .btn-logout,
+header button[onclick*="logout"] {
+    background-color: var(--btn-sec-bg) !important;
+    color: var(--btn-sec-text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+header button.logout-btn:hover,
+header .btn-logout:hover,
+header button[onclick*="logout"]:hover {
+    background-color: var(--btn-sec-hover) !important;
 }

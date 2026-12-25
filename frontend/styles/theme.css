@@ -56,3 +56,9 @@
     --badge-success-bg: #d1fae5;
     --badge-success-text: #065f46;
 }
+
+.theme-toggle-btn {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.88rem;
+    line-height: 1;
+}
