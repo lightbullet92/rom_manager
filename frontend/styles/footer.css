@@ -35,10 +35,10 @@
     display: inline-block;
 }
 
-.ws-dot.connected {
+.ws-dot.online {
     background-color: var(--success);
 }
 
-.ws-dot.disconnected {
+.ws-dot.offline {
     background-color: var(--danger);
 }
