@@ -43,6 +43,11 @@ class ChecksumRequest(BaseModel):
     target: str = Field(..., min_length=1, description="Относительный путь файла в data/ или устройство /dev/sr*")
     expected_hash: Optional[str] = Field(None, description="Эталонный SHA256 или MD5 для сверки")
 
+class MergeVolumesRequest(BaseModel):
+    paths: List[str] = Field(..., min_length=2)
+    output_name: str = Field(..., min_length=1, max_length=255)
+    extract_after: bool = False
+
 RipDiscRequest = RipRequest
 BurnIsoRequest = BurnRequest
 EraseDiscRequest = EraseRequest

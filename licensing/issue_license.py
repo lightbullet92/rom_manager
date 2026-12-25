@@ -11,7 +11,7 @@ LIC_DIR = Path(__file__).resolve().parent
 PRIVATE_KEY_PATH = LIC_DIR / "private_key.pem"
 ISSUED_DIR = LIC_DIR / "issued"
 
-AVAILABLE_FEATURES = ("ad_ldap", "network_br0", "smb_nfs", "branding")
+AVAILABLE_FEATURES = ("ad_ldap", "network_br0", "smb_nfs", "branding", "archive_merge")
 
 def canonical_payload_bytes(payload: dict) -> bytes:
     """Детерминированная сериализация JSON для проверки и создания цифровой подписи."""

@@ -80,7 +80,7 @@ if [ "$OPEN_MODE" = true ]; then
     cat << 'EOF' > "${TARGET_DIR}/backend/core/license_manager.py"
 from typing import Any, Dict
 
-ALL_PAID_FEATURES = ("ad_ldap", "network_br0", "smb_nfs", "branding")
+ALL_PAID_FEATURES = ("ad_ldap", "network_br0", "smb_nfs", "branding", "archive_merge")
 
 def get_hardware_id() -> str:
     return "OPEN-EDITION"

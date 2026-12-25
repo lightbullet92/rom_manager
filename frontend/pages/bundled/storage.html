@@ -23,6 +23,9 @@
             <button id="btn-pack-selected" class="btn-teal btn-pack-selected" onclick="packSelectedToIso()">
                 {{ t.storage_pack_selected }} (<span id="selected-items-count">0</span>)
             </button>
+            <button type="button" id="btn-merge-volumes" class="btn-teal btn-hidden" onclick="mergeSelectedVolumes()">
+                {{ t.storage_btn_merge_volumes or 'Склеить тома' }}
+            </button>
             <button class="btn-secondary" onclick="browsePath('mounts')">{{ t.storage_root_mounts }}</button>
             <button class="btn-secondary" onclick="browsePath('files')">{{ t.storage_root_files }}</button>
             <button class="btn-secondary" id="btn-dir-up" onclick="goUpDirectory()">{{ t.storage_up }}</button>

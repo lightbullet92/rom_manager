@@ -17,7 +17,9 @@ rom_manager/
 │   │   ├── drive_manager.py                          # Опрос /dev/sr*, ioctl-проверка носителя и управление лотком
 │   │   ├── drives_watcher.py                         # Фоновый мониторинг дисков с рассылкой по WebSocket
 │   │   ├── i18n.py                                   # Мультиязычность и рендеринг шаблонов
-│   │   ├── license_manager.py                        # Hardware ID calculator, Ed25519 signature verifier & feature gates
+│   │   ├── license_hwid.py                           # Вычисление аппаратного идентификатора сервера (Hardware ID)
+│   │   ├── license_manager.py                        # Фасад статуса лицензии и проверка прав доступа модулей
+│   │   ├── license_verify.py                         # Криптографическая проверка подписи Ed25519 и срока действия лицензии
 │   │   ├── middleware.py                             # Middleware проверки сессии и защиты маршрутов
 │   │   ├── task_locks.py                             # Реестр блокировок устройств и ресурсов (asyncio.Lock)
 │   │   ├── task_manager.py                           # Менеджер очереди задач и фасад управления задачами
@@ -57,8 +59,11 @@ rom_manager/
 │   │   │   ├── archive_iso_packer.py                 # Упаковка томов архива в отдельные ISO-образы
 │   │   │   ├── archive_runner.py                     # Запуск процессов 7z с отслеживанием прогресса
 │   │   │   ├── iso_runner.py                         # Запуск процесса genisoimage с отслеживанием прогресса
+│   │   │   ├── merge_validator.py                    # Валидация последовательности и имён томов многотомного архива
 │   │   │   ├── router.py                             # Агрегатор подроутеров
 │   │   │   ├── router_archive.py                     # /archive, /extract
+│   │   │   ├── router_archive_merge.py               # API-эндпоинт объединения томов многотомного архива
+│   │   │   ├── router_archive_ops.py                 # API-эндпоинты создания и распаковки архивов
 │   │   │   ├── router_checksum.py                    # /checksum (SHA256 / MD5)
 │   │   │   ├── router_disc.py                        # /rip, /burn, /erase
 │   │   │   ├── router_iso.py                         # Агрегатор подроутеров сборки ISO
@@ -71,6 +76,7 @@ rom_manager/
 │   │   │   ├── worker_checksum.py                    # Воркер расчёта и сверки SHA256 / MD5
 │   │   │   ├── worker_erase.py                       # Воркер очистки RW (wodim / dvd+rw-format)
 │   │   │   ├── worker_iso.py                         # Воркеры сборки ISO из папок и выделенных элементов
+│   │   │   ├── worker_merge.py                       # Воркер проверки и склейки многотомных архивов (.001, .002...)
 │   │   │   └── worker_rip.py                         # Воркер снятия образов (ddrescue / dd)
 │   │   ├── drives/                                   # API приводов (/api/drives, /contents, /eject, /load)
 │   │   │   ├── __init__.py
@@ -222,6 +228,7 @@ rom_manager/
 │   │   │   ├── storage_mount_modal.js                # Модальное окно и форма подключения новой сетевой шары
 │   │   │   ├── storage_mounts.js                     # Загрузка и рендер карточек сетевых шар
 │   │   │   ├── storage_selection.js                  # Массовое выделение элементов и сборка единого ISO
+│   │   │   ├── storage_selection_merge.js            # Проверка томов архива и отправка задачи склейки из проводника
 │   │   │   ├── storage_table.js                      # Рендер таблицы файлов и кнопок действий проводника
 │   │   │   └── storage_upload.js                     # Прямая и Drag & Drop загрузка файлов
 │   │   ├── system/                                   # Модули страницы лицензирования, обновлений и брендинга

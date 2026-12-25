@@ -63,5 +63,9 @@
   "alert_enter_arch_name": "Please enter the archive name",
   "modal_delete_title": "Confirm Deletion",
   "modal_delete_warning": "Are you sure you want to permanently delete this item? This action cannot be undone.",
-  "storage_owner_label": "Owner"
+  "storage_owner_label": "Owner",
+  "storage_btn_merge_volumes": "Merge Volumes",
+  "storage_merge_min_two": "Select at least two archive volumes (.001, .002...)",
+  "storage_merge_prompt_name": "Output merged archive filename:",
+  "storage_merge_confirm_extract": "Extract the merged archive immediately after joining?\n\nOK — merge and extract\nCancel — merge into a single file only"
 }

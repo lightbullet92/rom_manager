@@ -43,6 +43,7 @@
   "frontend/scripts/storage/storage_mount_modal.js": "New network share connection modal and form logic",
   "frontend/scripts/storage/storage_mounts.js": "Network share cards loader and renderer",
   "frontend/scripts/storage/storage_selection.js": "Multi-item selection and unified ISO builder logic",
+  "frontend/scripts/storage/storage_selection_merge.js": "Archive volume validation and merge task dispatcher in explorer",
   "frontend/scripts/storage/storage_table.js": "Explorer file table and action buttons renderer",
   "frontend/scripts/storage/storage_upload.js": "Direct and Drag & Drop file upload logic",
   "frontend/scripts/system": "Licensing, software updates & branding page JS modules",

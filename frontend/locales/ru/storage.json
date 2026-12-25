@@ -63,5 +63,9 @@
   "alert_enter_arch_name": "Укажите имя архива",
   "modal_delete_title": "Подтверждение удаления",
   "modal_delete_warning": "Вы действительно хотите безвозвратно удалить этот объект? Это действие нельзя отменить.",
-  "storage_owner_label": "Владелец"
+  "storage_owner_label": "Владелец",
+  "storage_btn_merge_volumes": "Склеить тома",
+  "storage_merge_min_two": "Выберите минимум два тома архива (.001, .002...)",
+  "storage_merge_prompt_name": "Имя итогового объединённого архива:",
+  "storage_merge_confirm_extract": "Распаковать объединённый архив сразу после склейки?\n\nОК — склеить и распаковать\nОтмена — только склеить в один файл"
 }

@@ -1,60 +1,89 @@
-window.selectedStoragePaths = new Set();
+const selectedStorageSet = new Set();
 
-function clearStorageSelection() {
-    window.selectedStoragePaths.clear();
-    updateSelectionToolbar();
+function getSelectedStoragePaths() {
+    return Array.from(selectedStorageSet);
 }
 
-function updateSelectionToolbar() {
-    const btn = document.getElementById('btn-pack-selected');
-    const countSpan = document.getElementById('selected-items-count');
-    if (!btn || !countSpan) return;
+function updateStorageSelectionUI() {
+    const selected = getSelectedStoragePaths();
+    const bar = document.getElementById('selection-bar')
+        || document.getElementById('storage-selection-bar')
+        || document.getElementById('selection-toolbar');
+    const countEl = document.getElementById('selected-count')
+        || document.getElementById('selection-count');
 
-    const count = window.selectedStoragePaths.size;
-    countSpan.textContent = String(count);
-    btn.style.display = count > 0 ? 'inline-block' : 'none';
-}
-
-function toggleStorageItemSelect(path, checked) {
-    if (checked) {
-        window.selectedStoragePaths.add(path);
-    } else {
-        window.selectedStoragePaths.delete(path);
+    if (countEl) {
+        countEl.textContent = selected.length;
     }
-    updateSelectionToolbar();
+
+    if (bar) {
+        bar.style.display = selected.length > 0 ? 'flex' : 'none';
+    }
+
+    if (typeof updateMergeButtonVisibility === 'function') {
+        updateMergeButtonVisibility(selected);
+    }
+}
+
+function toggleStorageItemSelect(path, isChecked) {
+    if (isChecked) {
+        selectedStorageSet.add(path);
+    } else {
+        selectedStorageSet.delete(path);
+    }
+    updateStorageSelectionUI();
 }
 
 function toggleSelectAllStorage(masterCheckbox) {
-    const checkboxes = document.querySelectorAll('.storage-item-checkbox');
-    checkboxes.forEach(cb => {
+    const boxes = document.querySelectorAll('.storage-item-checkbox');
+    boxes.forEach(cb => {
         cb.checked = masterCheckbox.checked;
-        const itemPath = cb.getAttribute('data-path');
-        if (itemPath) {
+        const p = cb.getAttribute('data-path') || cb.value;
+        if (p) {
             if (masterCheckbox.checked) {
-                window.selectedStoragePaths.add(itemPath);
+                selectedStorageSet.add(p);
             } else {
-                window.selectedStoragePaths.delete(itemPath);
+                selectedStorageSet.delete(p);
             }
         }
     });
-    updateSelectionToolbar();
+    updateStorageSelectionUI();
 }
 
-async function packSelectedToIso() {
-    if (window.selectedStoragePaths.size === 0) return;
+function clearStorageSelection() {
+    selectedStorageSet.clear();
+    document.querySelectorAll('.storage-item-checkbox').forEach(cb => {
+        cb.checked = false;
+    });
+    updateStorageSelectionUI();
+}
 
-    const defaultIso = `selection_${new Date().toISOString().slice(0, 10)}.iso`;
-    const isoName = prompt(tr('prompt_pack_iso_name', 'Имя создаваемого ISO-образа в data/files/:'), defaultIso);
-    if (!isoName) return;
+async function buildIsoFromSelection() {
+    const selected = getSelectedStoragePaths();
+    if (selected.length === 0) {
+        alert(tr('alert_select_items', 'Выберите хотя бы один файл или папку'));
+        return;
+    }
+
+    const isoName = prompt(
+        tr('prompt_iso_name', 'Введите имя создаваемого ISO-образа:'),
+        'selection_archive.iso'
+    );
+    if (!isoName || !isoName.trim()) return;
+
+    const volumeLabel = prompt(
+        tr('prompt_volume_label', 'Введите метку тома (Volume Label):'),
+        'ROM_SELECTION'
+    ) || 'ROM_SELECTION';
 
     try {
         const res = await fetch('/api/burner/create-iso/selection', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                items: Array.from(window.selectedStoragePaths),
-                iso_name: isoName,
-                volume_label: 'ROM_SELECTION'
+                paths: selected,
+                iso_name: isoName.trim(),
+                volume_label: volumeLabel.trim()
             })
         });
         const data = await res.json();
@@ -62,9 +91,8 @@ async function packSelectedToIso() {
             alert(`${tr('err_prefix', 'Ошибка')}: ` + (data.detail || res.statusText));
             return;
         }
-        clearStorageSelection();
         window.location.href = '/tasks';
-    } catch (e) {
-        alert(`${tr('err_net', 'Сетевая ошибка')}: ` + e.message);
+    } catch (err) {
+        alert(`${tr('err_net', 'Сетевая ошибка')}: ` + err.message);
     }
 }

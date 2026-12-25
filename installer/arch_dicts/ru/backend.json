@@ -17,7 +17,9 @@
   "backend/core/task_manager.py": "Менеджер очереди задач и фасад управления задачами",
   "backend/core/task_queue.py": "Реэкспорт TaskItem и экземпляра task_manager",
   "backend/core/ws_manager.py": "Менеджер активных WebSocket-соединений",
-  "backend/core/license_manager.py": "Hardware ID calculator, Ed25519 signature verifier & feature gates",
+  "backend/core/license_hwid.py": "Вычисление аппаратного идентификатора сервера (Hardware ID)",
+  "backend/core/license_manager.py": "Фасад статуса лицензии и проверка прав доступа модулей",
+  "backend/core/license_verify.py": "Криптографическая проверка подписи Ed25519 и срока действия лицензии",
 
   "backend/modules/admin": "Панель администрирования (/api/admin)",
   "backend/modules/admin/router.py": "Агрегатор подроутеров админки",
@@ -64,6 +66,9 @@
   "backend/modules/burner/worker_checksum.py": "Воркер расчёта и сверки SHA256 / MD5",
   "backend/modules/burner/schemas.py": "Pydantic-модели запросов",
   "backend/modules/burner/utils.py": "Валидация путей и определение типа носителя",
+  "backend/modules/burner/merge_validator.py": "Валидация последовательности и имён томов многотомного архива",
+  "backend/modules/burner/router_archive_merge.py": "API-эндпоинт объединения томов многотомного архива",
+  "backend/modules/burner/router_archive_ops.py": "API-эндпоинты создания и распаковки архивов",
 
   "backend/modules/drives": "API приводов (/api/drives, /contents, /eject, /load)",
   "backend/modules/files": "API библиотеки образов (/api/files)",
@@ -88,6 +93,7 @@
   "backend/modules/storage/router_manage.py": "Агрегатор подроутеров управления структурой",
   "backend/modules/storage/router_files.py": "Главный роутер файловых операций",
   "backend/modules/storage/schemas.py": "Pydantic-модели запросов",
+  "backend/modules/burner/worker_merge.py": "Воркер проверки и склейки многотомных архивов (.001, .002...)",
 
   "backend/settings": "Рабочие конфигурации (генерируются через init.py)",
   "backend/templates": "Шаблоны конфигураций для init.py",
