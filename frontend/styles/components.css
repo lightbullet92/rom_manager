@@ -4,39 +4,6 @@
     gap: 1.5rem;
 }
 
-.card {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.5rem;
-}
-
-button {
-    background-color: var(--accent);
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 500;
-    transition: background-color 0.2s;
-}
-
-button:hover {
-    background-color: var(--accent-hover);
-}
-
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-}
-
 .grid-single {
     grid-template-columns: 1fr;
 }
@@ -44,42 +11,78 @@ button:disabled {
 .card {
     background-color: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 1.5rem;
 }
 
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.section-header-lg {
-    margin-bottom: 1.5rem;
-}
-
-.btn-group {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-}
 
 .table-responsive {
+    width: 100%;
     overflow-x: auto;
 }
 
-button {
-    background-color: var(--accent);
-    color: white;
-    border: none;
-    padding: 0.5rem 1rem;
+.col-actions-right {
+    text-align: right;
+}
+
+.file-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.42rem 0.65rem;
     border-radius: 6px;
-    cursor: pointer;
+    border: 1px solid var(--border);
+    background-color: var(--bg-color);
+    min-width: 0;
+}
+
+.form-group label.file-upload-btn,
+label.file-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--btn-sec-bg) !important;
+    color: var(--btn-sec-text) !important;
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
     font-weight: 500;
-    transition: background-color 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin: 0 !important;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.form-group label.file-upload-btn:hover,
+label.file-upload-btn:hover {
+    background-color: var(--btn-sec-hover) !important;
+}
+
+.file-upload-text {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.52rem 1.05rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
 }
 
 button:hover {
@@ -87,8 +90,46 @@ button:hover {
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: 0.55;
     cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+button.btn-secondary {
+    background-color: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    border: 1px solid var(--border);
+}
+
+button.btn-secondary:hover:not(:disabled) {
+    background-color: var(--btn-sec-hover);
+}
+
+button.btn-danger {
+    background-color: var(--danger);
+    color: #ffffff;
+}
+
+button.btn-danger:hover:not(:disabled) {
+    background-color: var(--danger-hover);
+}
+
+button.btn-teal {
+    background-color: #0d9488;
+    color: #ffffff;
+}
+
+button.btn-teal:hover:not(:disabled) {
+    background-color: #0f766e;
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .btn-teal {

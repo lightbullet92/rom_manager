@@ -14,13 +14,13 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
     flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
 .section-header-lg {
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.5rem;
 }
 
 header .container,
