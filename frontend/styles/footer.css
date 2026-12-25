@@ -1,30 +1,19 @@
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-main {
-    width: 100%;
-    flex: 1;
-}
-
 .app-footer {
     background-color: var(--card-bg);
     border-top: 1px solid var(--border);
-    padding: 1rem 2rem;
-    margin-top: 3rem;
+    padding: 0.9rem 1.5rem;
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    margin-top: auto;
 }
 
 .footer-content {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 0.6rem;
+    justify-content: center;
+    gap: 0.65rem;
     flex-wrap: wrap;
 }
 
@@ -36,26 +25,20 @@ main {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.8rem;
 }
 
 .ws-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
+    background-color: var(--warning);
     display: inline-block;
-    background-color: #6b7280;
 }
 
-.ws-dot.online {
-    background-color: #22c55e;
-    box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+.ws-dot.connected {
+    background-color: var(--success);
 }
 
-.ws-dot.connecting {
-    background-color: #eab308;
-}
-
-.ws-dot.offline {
-    background-color: #ef4444;
+.ws-dot.disconnected {
+    background-color: var(--danger);
 }

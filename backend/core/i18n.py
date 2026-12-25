@@ -45,6 +45,10 @@ def detect_language(request: Request) -> str:
         return "en"
     return "ru"
 
+def detect_theme(request: Request) -> str:
+    cookie_theme = (request.cookies.get("rom_theme") or "").strip().lower()
+    return cookie_theme if cookie_theme in ("light", "dark") else "dark"
+
 def load_translations(lang: str) -> Dict[str, str]:
     lang_code = lang if lang in ("ru", "en") else "ru"
     merged: Dict[str, str] = {}
@@ -61,6 +65,7 @@ def load_translations(lang: str) -> Dict[str, str]:
     return merged
 
 def load_page_markdown(page_name: str, lang: str) -> str:
+    """Ищет data/content/pages/<lang>/<page_name>.md строго для текущего языка."""
     lang_code = lang if lang in ("ru", "en") else "ru"
     clean_stem = Path(page_name).stem
     md_file = CONTENT_PAGES_DIR / lang_code / f"{clean_stem}.md"
@@ -82,6 +87,7 @@ def render_page(
     status_code: int = 200,
 ) -> HTMLResponse:
     lang = detect_language(request)
+    theme = detect_theme(request)
     translations = load_translations(lang)
     page_stem = Path(template_name).stem
     branding = _get_branding_context()
@@ -89,6 +95,7 @@ def render_page(
     ctx: Dict[str, Any] = {
         "request": request,
         "lang": lang,
+        "theme": theme,
         "t": translations,
         "user": getattr(request.state, "user", None),
         "page_md_html": load_page_markdown(page_stem, lang),

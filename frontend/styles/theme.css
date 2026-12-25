@@ -1,6 +1,7 @@
 /* Тёмная тема (по умолчанию) */
 :root,
 [data-theme="dark"] {
+    color-scheme: dark;
     --bg-color: #0f1115;
     --card-bg: #181b20;
     --border: #2a2f3a;
@@ -29,6 +30,7 @@
 
 /* Светлая тема */
 [data-theme="light"] {
+    color-scheme: light;
     --bg-color: #f3f4f6;
     --card-bg: #ffffff;
     --border: #d1d5db;

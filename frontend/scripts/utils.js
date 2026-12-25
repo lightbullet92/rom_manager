@@ -43,7 +43,9 @@ function updateFileLabel(input, labelId, isMultiple = false) {
 function applyUiTheme(theme) {
     const target = theme === 'light' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', target);
+    document.documentElement.style.colorScheme = target;
     localStorage.setItem('rom_theme', target);
+    document.cookie = `rom_theme=${target}; path=/; max-age=31536000; samesite=lax`;
     const btn = document.getElementById('theme-toggle-btn');
     if (btn) {
         btn.textContent = target === 'light' ? '🌙' : '☀️';
@@ -56,6 +58,7 @@ function toggleUiTheme() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('rom_theme') || 'dark';
+    const attrTheme = document.documentElement.getAttribute('data-theme');
+    const saved = localStorage.getItem('rom_theme') || attrTheme || 'dark';
     applyUiTheme(saved);
 });

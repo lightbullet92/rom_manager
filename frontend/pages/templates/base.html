@@ -1,34 +1,32 @@
 <!DOCTYPE html>
-<html lang="{{ lang | default('ru') }}">
+<html lang="{{ lang }}" data-theme="{{ theme }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ app_title }}</title>
     <link rel="icon" type="image/png" href="{{ logo_url }}">
-    <link rel="shortcut icon" type="image/png" href="/img/Logo.png">
+    <script>
+        (function() {
+            var saved = localStorage.getItem('rom_theme');
+            if (saved === 'light' || saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', saved);
+                document.documentElement.style.colorScheme = saved;
+            }
+        })();
+    </script>
+    <link rel="stylesheet" href="/styles/theme.css">
     <link rel="stylesheet" href="/styles/base.css">
     <link rel="stylesheet" href="/styles/header.css">
     <link rel="stylesheet" href="/styles/nav.css">
     <link rel="stylesheet" href="/styles/footer.css">
     <link rel="stylesheet" href="/styles/components.css">
-    <link rel="stylesheet" href="/styles/theme.css">
 </head>
 <body>
     {% include "parts/header.html" %}
-
-    <main>
+    <main class="container">
         {% block content %}{% endblock %}
     </main>
-
     {% include "parts/footer.html" %}
-
-    <script id="i18n-data" type="application/json">{{ t | tojson | safe }}</script>
-    <script>
-        window.I18N = JSON.parse(document.getElementById('i18n-data').textContent || '{}');
-    </script>
     <script src="/scripts/utils.js"></script>
-    <script src="/scripts/ws_client.js"></script>
-    <script src="/scripts/auth_ui.js"></script>
-    <script src="/scripts/auth.js"></script>
 </body>
 </html>

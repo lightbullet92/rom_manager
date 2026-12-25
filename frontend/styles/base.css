@@ -12,7 +12,6 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 main,
@@ -168,24 +167,11 @@ label.file-upload-btn:hover {
     line-height: 1;
 }
 
-.user-badge,
-.user-role-badge,
-.role-pill {
-    display: inline-block;
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    background-color: var(--badge-neutral-bg) !important;
-    color: var(--badge-neutral-text) !important;
-    border: 1px solid var(--border);
-}
-
 /* Бейдж типа аккаунта ("Домен" / "Локальный") и кнопка "Выход" в шапке */
-header .badge,
-header .user-badge,
-header .auth-badge,
-header .user-info span:not(.username) {
+header span[class*="badge"],
+header span[class*="type"],
+header span[class*="role"],
+header .user-panel span:last-of-type {
     background-color: var(--badge-neutral-bg) !important;
     color: var(--badge-neutral-text) !important;
     border: 1px solid var(--border) !important;
@@ -205,11 +191,108 @@ header button[onclick*="logout"]:hover {
     background-color: var(--btn-sec-hover) !important;
 }
 
-header span[class*="badge"],
-header span[class*="type"],
-header span[class*="role"],
-header .user-panel span:last-of-type {
-    background-color: var(--badge-neutral-bg) !important;
-    color: var(--badge-neutral-text) !important;
-    border: 1px solid var(--border) !important;
+/* Шапка и навигация */
+header {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+}
+
+header .container,
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.brand-wrap,
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.header-logo {
+    height: 36px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+}
+
+.brand-wrap h1,
+.header-brand h1,
+header h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 0.42rem 0.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--text-main);
+    background-color: var(--hover-tint);
+}
+
+.nav-link.active {
+    color: var(--accent);
+    background-color: rgba(59, 130, 246, 0.14);
+}
+
+.header-controls,
+.user-panel {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+    font-size: 0.88rem;
+}
+
+.header-controls a,
+.lang-switch a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.header-controls a.active,
+.lang-switch a.active {
+    color: var(--accent);
+}
+
+/* Подвал */
+footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border);
+    padding: 1rem 0;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
