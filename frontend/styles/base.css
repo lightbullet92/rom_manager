@@ -180,3 +180,36 @@ label.file-upload-btn:hover {
     color: var(--badge-neutral-text) !important;
     border: 1px solid var(--border);
 }
+
+/* Бейдж типа аккаунта ("Домен" / "Локальный") и кнопка "Выход" в шапке */
+header .badge,
+header .user-badge,
+header .auth-badge,
+header .user-info span:not(.username) {
+    background-color: var(--badge-neutral-bg) !important;
+    color: var(--badge-neutral-text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+header button.logout-btn,
+header .btn-logout,
+header button[onclick*="logout"] {
+    background-color: var(--btn-sec-bg) !important;
+    color: var(--btn-sec-text) !important;
+    border: 1px solid var(--border) !important;
+}
+
+header button.logout-btn:hover,
+header .btn-logout:hover,
+header button[onclick*="logout"]:hover {
+    background-color: var(--btn-sec-hover) !important;
+}
+
+header span[class*="badge"],
+header span[class*="type"],
+header span[class*="role"],
+header .user-panel span:last-of-type {
+    background-color: var(--badge-neutral-bg) !important;
+    color: var(--badge-neutral-text) !important;
+    border: 1px solid var(--border) !important;
+}
